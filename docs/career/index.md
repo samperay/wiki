@@ -11,6 +11,7 @@
 | --- | --- |
 | Review my strengths, constraints, and role options | [Career transition reflection](career_transition_reflection_2026.md) |
 | Explain technical work with confidence | [Communication & technical storytelling](communication.md) |
+| Rehearse my senior SRE interview | [Sunil_Amperayani_SRE_v3 — 105 questions and spoken answers](Sunil_Amperayani_SRE_v3.md) |
 | Prepare for a technical interview | [Technical interview cheat sheet](tech-interview-cheatsheet.md) |
 | Review Kubernetes concepts | [Kubernetes architecture](../docker_k8/k8/architecture.md) |
 
