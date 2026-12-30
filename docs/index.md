@@ -1,14 +1,14 @@
 # Learn. Build. Break. Understand. Improve.
 
-Welcome to my **SRE, DevOps & Architecture Learning Wiki** — a working engineering notebook, not just a collection of theory.
+A practical notebook for SRE, DevOps and architecture.
 
-I use this space to turn experience into practical understanding: design a system, run it locally, introduce a failure, investigate it, and record what actually happened.
+Design a system, run it locally, introduce a failure, investigate it and record what happened.
 
 ## Where should I start?
 
 | My goal today | Start here |
 | --- | --- |
-| Grow into a higher technical role | [Career & Professional Growth](career/index.md) |
+| Prepare for an engineering interview | [Technical interview resources](career/index.md) |
 | Pick an exercise or a project to build | [Labs & Projects](labs/index.md) |
 | Troubleshoot DNS, TCP and backend connectivity | [Networking & Backend Engineering](networking/index.md) |
 | Refresh Kubernetes architecture | [Kubernetes Architecture](docker_k8/k8/architecture.md) |
@@ -25,7 +25,7 @@ This is a **navigation dashboard**, not an automatically calculated completion s
 | Networking & Backend Engineering | [Networking learning path](networking/index.md) | [Networking practice tracker](networking/learning.md) |
 | Practical labs and projects | [Skill-based lab catalog](labs/index.md) | Choose one fault and record actual validation output |
 | Kubernetes | [Architecture reference](docker_k8/k8/architecture.md) | [Service/DNS/NetworkPolicy lab](networking/labs/kubernetes-service-dns-networkpolicy.md) |
-| Career development | [Career roadmap](career/index.md) | Capture one design decision and one explanation you can present |
+| Interview preparation | [Technical practice roadmap](career/index.md) | Capture one design decision and explain the evidence behind it. |
 
 ### How the tracks connect
 
@@ -34,7 +34,7 @@ flowchart LR
     N[Networking & backend concepts] --> L[Hands-on labs]
     K[Kubernetes architecture] --> L
     L --> E[Observed evidence & trade-offs]
-    E --> C[Career stories and design judgment]
+    E --> C[Technical explanations and design judgment]
 ```
 
 **Progress labels:** *Published* = documentation exists; *Practiced* = exercise attempted with notes; *Verified* = observed outputs and repair validated; *Planned* = not yet published or attempted. Do not infer completion from publication.
@@ -60,7 +60,7 @@ Browse the navigation for Python, Linux, Docker, Kubernetes, Nginx, cloud, CI/CD
 
 ## Beyond the technical work
 
-My [career roadmap](career/index.md) connects hands-on learning with role progression, communication, and sustainable working preferences. The goal is not to study everything; it is to develop **demonstrable technical judgment** and keep engineering enjoyable.
+Use the [technical practice roadmap](career/index.md) to turn a lab into a short explanation of the failure, the decision and the outcome.
 
 ---
 

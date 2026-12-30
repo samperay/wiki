@@ -1,12 +1,11 @@
-# About
+# About this wiki
 
-I’m a DevOps and SRE with 14+ years of experience, currently working at IBM where I focus on SRE automation and internal platform engineering.
+This notebook covers Linux, networking, software engineering, cloud infrastructure and site reliability. The examples connect system design decisions to observable behavior under failure.
 
-Over the last few years, I’ve been designing and building a Slack-based internal automation platform that streamlines incident management, warroom creation, GitHub workflows, and operational tasks. This reduced manual incident handling time from minutes to seconds and significantly improved operational efficiency.
+## Ways to use the wiki
 
-My core strengths are infrastructure automation using Terraform, Kubernetes operations, CI/CD pipeline design, and building scalable automation systems in AWS and IBM Cloud.
+- [Choose a hands-on lab](labs/index.md) and record the expected outcome before starting.
+- [Trace a connection failure](networking/troubleshooting/connection-failure-diagnosis.md) from the client to the service.
+- [Practice technical interviews](career/index.md) with worked scenarios and follow-up questions.
 
-Before this, I worked extensively in Linux infrastructure environments managing 300+ servers, implementing Ansible-based automation, security hardening, and performance optimization.
-
-Overall, I specialize in reducing operational toil, improving reliability, and designing scalable systems with strong automation practices.
-
+[Browse the learning dashboard](index.md)

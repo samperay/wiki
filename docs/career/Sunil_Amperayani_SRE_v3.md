@@ -1,6 +1,6 @@
-# Sunil_Amperayani_SRE_v3
+# Senior SRE and Platform Engineering interview workbook
 
-**Senior SRE and Platform Engineering interview workbook**
+105 questions with technical examples and mock interviews
 
 Use this as a rehearsal script. Read the question, hide the answer and speak for 45–90 seconds. Start with the decision or result. Pause after the first useful answer. If asked to go deeper, explain a failure mode, the evidence you would collect and the trade-off.
 
@@ -14,31 +14,31 @@ Use this as a rehearsal script. Read the question, hide the answer and speak for
 
 ### 1. Tell me about yourself.
 
-I’ve spent over 15 years working across Linux administration, cloud infrastructure and automation. My experience progressed from systems troubleshooting and provisioning into building reliability tooling. I focus on making operational work repeatable, designing dependable systems and verifying improvements. I’m looking for a senior hands-on role where I can investigate production problems, shape the design and implement improvements myself.
+Use a short introduction covering a technical specialty, one problem solved and how the result was verified. Choose an example you can discuss publicly.
 
-**If interrupted after 20 seconds.** “I’m a Linux and cloud engineer who moved into reliability automation. I want to bring that combination of troubleshooting and platform design to a broader infrastructure team.”
+**20-second format.** “I work on [system]. I improved [outcome] by [change] and verified it using [evidence].”
 
 ### 2. Walk me through your career. What changed at each step?
 
-My early roles gave me a Linux systems foundation. I moved into DevOps, repeatable cloud provisioning and deployments, then into SRE and operational automation. The common thread is taking a problem I’ve seen in operations and building a repeatable way to handle it.
+For each transition, describe the scope of responsibility, a new skill and one decision that became possible because of that skill.
 
 **Prepare privately.** Confirm employment dates, role titles and one authorised example per company.
 
 ### 3. What makes you a senior engineer?
 
-I consider what happens after a feature ships. For instance, a scheduled task that works in one process can run twice during a rollout. I’d test coordination and recovery if ownership is lost. I also value mentoring engineers and documenting decisions. At senior level I want the design, its limitations and the way to operate it to be clear to the next engineer.
+A senior engineer considers what happens after deployment. A scheduled task that works in one process can run twice during a rollout. Test coordination and recovery after ownership loss, then document the failure modes so another engineer can operate the system.
 
 ### 4. Why are you looking for your next role?
 
-I’ve learned a lot from working on reliability and automation. I’d like broader exposure to infrastructure, reliability and architecture decisions. The work I most enjoy starts with an ambiguous production symptom and ends with a tested improvement that other engineers can use.
+Identify a technical problem the role offers and explain how you would measure progress on it.
 
 ### 5. Why should we hire you?
 
-I can follow a failure across the application, container, network and database, then design automation to make the next investigation easier. I can discuss generic examples of private database connectivity or reliable incident automation. I’d like to hear which of those problems is closer to the team’s current priorities.
+Connect a requirement to a demonstrated skill. For a reliability role, trace a failure through application, container, network and database layers. Explain which checks you would automate and why.
 
 ### 6. You have certifications. How current are your skills?
 
-I earned AWS Solutions Architect Associate, AWS SysOps Administrator Associate and RHCE 7. My background includes cloud infrastructure, monitoring and automation. I can explain the design choices and identify anything I’d need to verify against current services.
+Pair a credential with a recent practical exercise. Explain what changed since the exam and how you verified the current behavior.
 
 **Check first.** Have issue and expiry dates ready. Say “earned” unless active status is verified.
 
@@ -335,7 +335,6 @@ def latest_by_incident(events):
             latest[key] = event
     return latest
 
-
 events = [
     {"incident_id": "A", "revision": 3},
     {"incident_id": "B", "revision": 1},
@@ -377,7 +376,7 @@ SQLite is convenient for a single-process prototype or local tool. For a shared 
 
 ### 68. How strong are you in Go and Bash?
 
-Python is my strongest language for production automation. I use Bash for bounded command-line tasks. I’d describe Go at the level I can demonstrate today. If asked to design a Go worker pool, I’d discuss bounded goroutines, channels, context cancellation and propagating errors, then write a small example if I can support it.
+Demonstrate Bash with a bounded command-line task. For Go, sketch a worker pool with bounded concurrency, channels, context cancellation and error propagation. Explain when Python would simplify the same automation.
 
 **Self-check.** Before listing Go prominently, practise a cancellable worker pool and tests. For Bash, explain quoting, pipeline exit codes, temporary file cleanup and safe handling of filenames.
 
@@ -385,7 +384,7 @@ Python is my strongest language for production automation. I use Bash for bounde
 
 ### 69. Describe your background in cloud DevOps.
 
-My background includes infrastructure provisioning, configuration automation, CI/CD and monitoring. I’d choose one example I’m authorised to discuss and explain the problem, my design decision, validation and outcome. I would avoid describing private deployment topologies or credentials.
+Walk through provisioning, configuration automation, CI/CD and monitoring. Pick a decision, explain the alternatives and show how you validated the outcome.
 
 ### 70. Design a highly available job scheduling service.
 
@@ -459,7 +458,7 @@ I’d first separate the execution workload from the request path if they have d
 
 ### 84. Have you delivered either AI project in production?
 
-No. They are planned personal prototypes, not delivered employer projects. For the prototypes I want to test whether retrieval improves diagnostic evidence and whether a model can draft a useful patch plan without changing verified package facts.
+Distinguish a proposal, a tested prototype and an operated service. For a triage assistant, measure whether retrieval improves diagnostic evidence. For a patch planner, test whether generated plans preserve verified package facts.
 
 **Résumé check.** If the projects remain plans when applying, consider removing them. Once built independently, identify them as personal work.
 
@@ -503,7 +502,7 @@ For a fixed retrieve, validate and summarise sequence I’d start with ordinary 
 
 ### 94. How do you use AI in your own engineering?
 
-I use it to generate hypotheses, explain unfamiliar concepts and help draft tests. I rely on evidence from the runtime at each layer. For example, if an authenticated query reaches a database and fails because of permissions, I’d revise a network-related hypothesis. I’m accountable for verifying the result.
+Use AI to generate hypotheses or draft tests, then verify against runtime evidence. For example, a database permission error after authentication points toward authorization. Repeating DNS checks will rarely explain that result.
 
 ## Leadership
 
@@ -533,15 +532,15 @@ I’d state what is proven, the unresolved risk and the safest useful increment.
 
 ### 100. What is a development area you’re working on?
 
-I’m practising explaining architecture decisions concisely. When I know the troubleshooting details, it’s tempting to start with every step. I’m learning to lead with the impact, decision and evidence, then expand when asked.
+Choose a specific skill and a feedback loop. For example, rehearse a design review by summarizing impact, decision and evidence in one minute, then ask a peer which assumption remains unclear.
 
 ### 101. Are you comfortable with on-call?
 
-I’m comfortable with production troubleshooting and helping teams improve incident response. I’m looking for a role focused on engineering with no regular on-call rotation. Could you explain who covers out-of-hours incidents and what escalation expectations apply to this position?
+Clarify rotation frequency, escalation coverage, incident volume and follow-up responsibilities. State availability accurately.
 
 ### 102. Where do you want to be in three years?
 
-I want to own the design and reliability of shared infrastructure while continuing to write code and investigate difficult failures. I’d like to mentor engineers and help teams adopt patterns that make systems easier to operate. I’m most interested in a senior individual-contributor path.
+Describe a capability to develop, the responsibility it would support and a measurable sign of progress.
 
 ### 103. What would you do in your first 90 days?
 

@@ -2,15 +2,15 @@
 
 ## TL;DR
 
-My strongest interview story is how I use software to make operations more reliable. Start with a failure someone experienced, explain how I isolated it, then show what changed and how I verified the result. Be precise about what I built, what I tested and what remains a design proposal.
+Start with a failure, explain how to isolate it, then describe a change and how to verify the result.
 
 Use the [technical interview cheat sheet](tech-interview-cheatsheet.md) for answer structure and [technical storytelling](communication.md) for delivery. This page collects worked examples and speaking practice.
 
-## 01 · Which role matches my work?
+## 01 · How engineering roles differ {#01-which-role-matches-my-work}
 
 **Practice introduction**
 
-> I started in Linux administration and moved through DevOps and cloud infrastructure into SRE automation. Over roughly 15 years, the common thread has been troubleshooting systems and turning repeated operational work into software. I now build Python services that help engineers handle incidents and operational requests. One problem I worked on was duplicate scheduled notifications. It taught me to ask what happens when the same job can run in more than one process. I’m looking for a hands-on role where I can design those controls and test how they behave under failure.
+> A scheduled job runs twice during a deployment. An SRE might investigate overlapping workers, a platform engineer might build reusable coordination controls, and an application engineer might make repeated requests safe. Explain which part of the problem you would own.
 
 ### One symptom, four responsibilities
 
@@ -25,7 +25,7 @@ In the course example, checkout p95 rises from 400 ms to 1,600 ms after a releas
 
 During an incident these responsibilities overlap. Assign one person to coordinate mitigation while others investigate. A platform change can wait until service recovers.
 
-**Where I fit.** SRE automation is my strongest current evidence. For platform roles, explain who can use the workflow independently, what inputs are validated and how adoption is measured. For infrastructure architecture, sketch the request path, trust boundaries, failure modes and recovery options. Prepare a Linux diagnosis for production engineering rounds.
+**Role-specific evidence.** For platform roles, explain who can use the workflow independently, what inputs are validated and how adoption is measured. For infrastructure architecture, sketch the request path, trust boundaries, failure modes and recovery options. Prepare a Linux diagnosis for production engineering rounds.
 
 **Role screen.** Ask how much time engineers spend building versus handling tickets, who owns after-hours pages, and whether this position participates in a rota. For a hands-on role without on-call, establish that early.
 
@@ -84,11 +84,11 @@ A service level indicator (SLI) measures behavior. A service level objective (SL
 
 **Delivery versus deployment.** Continuous delivery keeps a tested change ready for release. Continuous deployment automatically releases passing changes. For infrastructure, review a Terraform plan for replacements and unexpected scope, apply the reviewed plan, then test real connectivity. See [release engineering](../sre/release_engineering.md).
 
-## 05 · Project stories to rehearse
+## 05 · Technical scenarios to rehearse {#05-project-stories-to-rehearse}
 
 ### Why did a scheduled job send duplicate notifications?
 
-> I investigated duplicate shift notifications in a Python service. A scheduler’s concurrency setting limits its own executions. Separate scheduler instances can each believe they own the job. I used a file lock for local coordination and a PostgreSQL advisory lock for coordination across processes sharing the database. That mitigated overlapping runs. I would still test what happens if a worker sends the message and crashes before recording success.
+> Two scheduler processes can each run a job once and still send two notifications. A file lock can coordinate workers sharing the same local lock file. A PostgreSQL advisory lock can coordinate processes using the same database and lock key. Test a crash after delivery but before the success record is written.
 
 **Senior follow-up.** A lock prevents concurrent ownership while held. A later retry can still repeat a completed action. For a stronger design, persist a unique key per shift, date and destination. Reconcile uncertain sends before retrying. A unique database row alone cannot guarantee exactly-once delivery to an external service.
 
@@ -96,9 +96,9 @@ A service level indicator (SLI) measures behavior. A service level objective (SL
 
 ### How did you validate private PostgreSQL connectivity?
 
-> I tested from the cloud application runtime so the checks used the intended network path. I verified DNS, TCP connectivity, TLS certificate validation, authentication and a simple SQL query. The query succeeded, but creating an object in the default schema failed. That narrowed the problem to permissions. I tested a dedicated schema with explicit grants and verified the required database operations in the proof of concept.
+> Run the checks from the application runtime. Verify DNS, TCP, TLS certificate validation, authentication and a simple SQL query. If the query succeeds but object creation fails, inspect schema permissions. Test a dedicated schema with explicit grants and verify the required operations using the application identity.
 
-**What did that prove?** A successful SELECT 1 proves the session can execute a simple query. It says nothing about table writes, sequence access or application transactions. Before production cutover, exercise incident updates, request creation and audit writes with the application identity. Verify committed state from a separate session and rehearse recovery. Keep these checks distinct from completed proof-of-concept work.
+**What does that prove?** A successful `SELECT 1` proves the session can execute a simple query. Test writes, sequence access and transactions separately. Verify committed state from a second session and rehearse recovery before cutover.
 
 ## 06 · Prepare for the interview loop
 

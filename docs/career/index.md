@@ -1,21 +1,21 @@
-# Career & Professional Growth
+# Technical interview resources
 
-> **My direction:** grow from hands-on SRE and automation engineering into senior technical ownership, architecture decisions, and sustainable work — without losing the joy of building and troubleshooting.
+Build an interview answer around an engineering decision, the evidence behind it and the failure modes you tested.
 
 !!! tip "How to use this section"
-    Start with the [career reflection](career_transition_reflection_2026.md), choose one small action for the week, and keep evidence of what you learned. This is a living plan, not a rigid deadline.
+    Pick a technical question, answer it aloud and identify one assumption you can verify in a lab.
 
 ## Choose your next step
 
 | I want to… | Open |
 | --- | --- |
-| Review my strengths, constraints, and role options | [Career transition reflection](career_transition_reflection_2026.md) |
+| Review private notes | [Career reflection (private)](career_transition_reflection_2026.md) |
 | Explain technical work with confidence | [Communication & technical storytelling](communication.md) |
-| Rehearse my senior SRE interview | [Sunil_Amperayani_SRE_v3 — 105 questions and spoken answers](Sunil_Amperayani_SRE_v3.md) |
+| Rehearse an SRE interview | [Senior SRE workbook with 105 questions](Sunil_Amperayani_SRE_v3.md) |
 | Prepare for a technical interview | [Technical interview cheat sheet](tech-interview-cheatsheet.md) |
 | Review Kubernetes concepts | [Kubernetes architecture](../docker_k8/k8/architecture.md) |
 
-## Career roadmap — learn, demonstrate, apply
+## Technical practice roadmap
 
 ### 1. Strengthen architecture judgment
 - **Learn:** reliability, networking, Kubernetes, cloud design, and system trade-offs.
@@ -28,8 +28,8 @@ For every meaningful project, capture **problem → architecture → implementat
 ### 3. Improve communication through technical work
 Practice a three-minute explanation of a system you actually built. Describe context, the problem, your decision, and measurable impact. Use the [communication guide](communication.md) as a reusable template.
 
-### 4. Evaluate higher roles sustainably
-Explore senior automation, developer productivity, infrastructure engineering, and architecture-focused positions. Check hands-on scope, on-call expectations, stakeholder load, schedule, and compensation before treating a title as a good fit.
+### 4. Test the design under pressure
+Repeat the exercise with one dependency unavailable. Explain how the system detects the failure, limits its impact and recovers.
 
 ## Weekly reflection (copy into your notes)
 
@@ -40,6 +40,6 @@ Explore senior automation, developer productivity, infrastructure engineering, a
 - **One thing to try next week:**
 
 !!! note "Where new material belongs"
-    Keep personal career decisions, interview preparation, and professional communication together under **Career & Professional Growth**. Keep technical reference material in its subject folder. Link to existing lessons where relevant.
+    Keep worked examples reproducible with synthetic data. Store personal interview notes in the [private notebook](https://github.com/samperay/career-discussion).
 
 [Explore the technical learning dashboard](../index.md)

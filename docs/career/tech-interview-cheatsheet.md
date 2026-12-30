@@ -145,15 +145,13 @@ Examples:
 
 With consistent practice, your explanations will become clearer and more structured within a week.
 
-## MyQs
+## Worked interview examples {#myqs}
 
 ### About Yourself
 
-Hi, I’m Sunil. My background spans Linux systems administration, cloud DevOps, SRE and infrastructure automation. I focus on reliability, repeatable operational workflows and production troubleshooting.
+A useful introduction names a technical focus, gives one concrete example and explains the evidence behind it.
 
-My experience includes cloud infrastructure provisioning, CI/CD and Python-based automation. My Linux foundation helps me reason about problems from the operating system up to the application.
-
-Overall, I want to apply this mix of systems knowledge and automation to hands-on engineering and architecture decisions.
+**Practice prompt.** Pick a repetitive operational task. Explain how you would automate it, validate the result and keep a recovery path available.
 
 ### Architecture Questions: Workflow Automation
 

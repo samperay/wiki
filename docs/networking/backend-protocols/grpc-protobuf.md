@@ -45,7 +45,7 @@ curl --version
 # Check whether your curl build lists HTTP2 among features.
 ```
 
-**Expected:** `curl --version` reports supported features. If HTTP2 is absent, do not assume a gRPC endpoint will work with this curl build. For a full local gRPC lab, use a pinned `grpcio` and `grpcio-tools` virtual environment; do not install packages into the corebot production environment.
+**Expected:** `curl --version` reports supported features. If HTTP2 is absent, do not assume a gRPC endpoint will work with this curl build. For a full local gRPC lab, use a pinned `grpcio` and `grpcio-tools` virtual environment; do not install packages into a production environment.
 
 ## BREAK — Production-style diagnosis
 
