@@ -270,4 +270,4 @@ See also: [Nginx overview](nginx_overview.md), [Reverse proxy](reverse_proxy.md)
 
 ## Backend capacity and tail latency
 
-A healthy load balancer does not guarantee healthy backend capacity. For file descriptors, accept queues, worker limits, connection tracking and saturation evidence, see [connection limits and capacity](../../engineering-fundamentals/networking/performance/connection-capacity.md). For slow requests and transport retransmissions, see [packet loss and tail latency](../../engineering-fundamentals/networking/performance/packet-loss-tail-latency.md). Keep load-balancing algorithms and Nginx-specific health checks in this page.
+A healthy load balancer does not guarantee healthy backend capacity. Check [worker connections and file descriptors](first-request.md#what-is-running) and compare [upstream timing and retry attempts](failure.md#read-the-clock-correctly).

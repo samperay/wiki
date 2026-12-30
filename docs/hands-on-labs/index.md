@@ -18,15 +18,15 @@
 
 ## Pick by today's goal
 
-- **Troubleshoot a network path:** start with [connection failure diagnosis](../sre/troubleshooting/networking/connection-failure-diagnosis.md), then practice the [Docker DNS lab](networking/docker-bridge-dns-port-publishing.md).
-- **Diagnose slow APIs:** review [timeout budgets](../engineering-fundamentals/networking/performance/keepalive-pooling-timeouts.md), then [distinguish 502 from 504](../devops-platform/nginx/failure.md).
+- **Troubleshoot a network path:** start with [connection failure diagnosis](../engineering-fundamentals/linux/network-troubleshooting.md#website-down), then practice the [Docker DNS lab](networking/docker-bridge-dns-port-publishing.md).
+- **Diagnose slow APIs:** review [timeout budgets](../devops-platform/nginx/failure.md#read-the-clock-correctly), then [distinguish 502 from 504](../devops-platform/nginx/failure.md).
 - **Explore Kubernetes:** review [architecture](../devops-platform/kubernetes/architecture.md) and choose a [project](kubernetes/projects.md).
 
 ## Progress and evidence
 
 | Track | Published content and existing progress log | What counts as verified |
 | --- | --- | --- |
-| Networking & backend | [Networking progress](../engineering-fundamentals/networking/learning.md) | Baseline, controlled failure, logs/captures, fix and retest |
+| Networking & backend | [Lab evidence template](#copyable-lab-evidence-template) | Baseline, controlled failure, logs/captures, fix and retest |
 | Larger projects | [Kubernetes projects](kubernetes/projects.md) / [AWS projects](aws/index.md) | Working implementation and reproducible validation |
 
 ### Copyable lab evidence template

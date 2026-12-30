@@ -99,7 +99,7 @@ Deleting namespaces removes their veth endpoints. If creation failed halfway thr
 
 Kubernetes Pods commonly have their own network namespace; the CNI configures the Pod's interfaces and routing. A container can have a healthy process while its network path is broken. When diagnosing production traffic, distinguish local interface, connected route, next-hop neighbor, overlay/underlay path, Service routing and DNS.
 
-Related: [Linux networking](../../engineering-fundamentals/networking/linux.md), [Kubernetes networking](../../devops-platform/kubernetes/networking.md), [connection failure diagnosis](../../sre/troubleshooting/networking/connection-failure-diagnosis.md).
+Related: [Linux networking](../../engineering-fundamentals/linux/network-troubleshooting.md), [Kubernetes networking](../../devops-platform/kubernetes/networking.md), [Website outage checks](../../engineering-fundamentals/linux/network-troubleshooting.md#website-down).
 
 ## My Architecture Review — Solutions & Doubts
 

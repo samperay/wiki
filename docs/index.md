@@ -10,7 +10,7 @@ Design a system, run it locally, introduce a failure, investigate it and record 
 | --- | --- |
 | Prepare for an engineering interview | [Technical interview resources](interview-preparation/index.md) |
 | Pick an exercise or a project to build | [Labs & Projects](hands-on-labs/index.md) |
-| Troubleshoot DNS, TCP and backend connectivity | [Networking & Backend Engineering](engineering-fundamentals/networking/index.md) |
+| Troubleshoot DNS, TCP and backend connectivity | [Linux network troubleshooting](engineering-fundamentals/linux/network-troubleshooting.md) |
 | Refresh Kubernetes architecture | [Kubernetes Architecture](devops-platform/kubernetes/architecture.md) |
 | Strengthen production reliability knowledge | [SRE Overview](sre/overview.md) |
 | Explore practical automation and pipelines | [CI/CD Overview](devops-platform/cicd/overview.md) |
@@ -22,7 +22,7 @@ This is a **navigation dashboard**, not an automatically calculated completion s
 
 | Track | Start / browse | Progress and next action |
 | --- | --- | --- |
-| Networking & Backend Engineering | [Networking learning path](engineering-fundamentals/networking/index.md) | [Networking practice tracker](engineering-fundamentals/networking/learning.md) |
+| Networking & Backend Engineering | [Linux network troubleshooting](engineering-fundamentals/linux/network-troubleshooting.md) | [Lab evidence template](hands-on-labs/index.md#copyable-lab-evidence-template) |
 | Practical labs and projects | [Skill-based lab catalog](hands-on-labs/index.md) | Choose one fault and record actual validation output |
 | Kubernetes | [Architecture reference](devops-platform/kubernetes/architecture.md) | [Networking diagnostics](devops-platform/kubernetes/networking.md) |
 | Nginx | [Guided course](devops-platform/nginx/start.md) | [Install and serve your first request](devops-platform/nginx/first-request.md) |

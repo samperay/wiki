@@ -2,7 +2,7 @@
 
 Linux security is about reducing attack surface, enforcing least privilege, protecting credentials and keys, monitoring changes, and making compromise easier to detect. For an SRE, this matters because security controls must survive real operations: patching, deployments, emergency access, certificate rotation, service restarts, and incident response. A secure host is not just "locked down"; it is observable, recoverable, and predictable under pressure.
 
-See also: [Linux basics](../engineering-fundamentals/linux/basics.md), [Linux networking](../engineering-fundamentals/networking/linux.md), [Linux troubleshooting](../sre/troubleshooting/linux.md), and [Linux storage](../engineering-fundamentals/storage/index.md).
+See also: [Linux basics](../engineering-fundamentals/linux/intro.md), [Linux networking](../engineering-fundamentals/linux/network-troubleshooting.md), [Linux boot failures](../engineering-fundamentals/linux/boot-failures.md), and [Linux storage](../engineering-fundamentals/linux/storage.md).
 
 ## Linux security checklist
 
@@ -276,4 +276,4 @@ Linux security is strongest when baseline hardening, access control, network pol
 
 TLS and PKI are operational systems, not just cryptographic concepts. SREs need to understand trust chains, private keys, certificate validation, mTLS, rotation, and expiry monitoring because certificate mistakes routinely cause production incidents.
 
-See also: [Linux basics](../engineering-fundamentals/linux/basics.md), [Linux networking](../engineering-fundamentals/networking/linux.md), [Linux troubleshooting](../sre/troubleshooting/linux.md), and [Linux storage](../engineering-fundamentals/storage/index.md).
+See also: [Linux basics](../engineering-fundamentals/linux/intro.md), [Linux networking](../engineering-fundamentals/linux/network-troubleshooting.md), [Linux boot failures](../engineering-fundamentals/linux/boot-failures.md), and [Linux storage](../engineering-fundamentals/linux/storage.md).

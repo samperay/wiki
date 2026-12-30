@@ -2,7 +2,7 @@
 
 Linux administration starts with understanding how a host boots, how users log in, how jobs run, how permissions are evaluated, and how packages and filesystems are maintained. For an SRE, these basics matter because many production incidents still reduce to a small set of host-level questions: Did the machine boot correctly, can the service account log in, did a scheduled job run, is a filesystem full, or did a package/database state become inconsistent? Strong Linux fundamentals make troubleshooting faster and reduce the risk of changing the wrong layer during an outage.
 
-See also: [Linux networking](../networking/linux.md), [Linux storage](../storage/index.md), [Linux security](../../security/linux.md), and [Linux troubleshooting](../../sre/troubleshooting/linux.md).
+See also: [Linux networking](network-troubleshooting.md), [Linux storage](storage.md), [Linux security](../../security/linux.md), and [Linux boot failures](boot-failures.md).
 
 ## linux boot process
 
@@ -559,7 +559,7 @@ Linux administration is layered: firmware starts the boot loader, the boot loade
 
 For SRE work, focus on repeatable diagnosis: verify logs, metrics, process state, filesystem state, package state, and authentication policy before making changes. Small host-level details such as shell startup files, umask, open deleted files, and broken package databases can have large production impact.
 
-See also: [Linux networking](../networking/linux.md), [Linux storage](../storage/index.md), [Linux security](../../security/linux.md), and [Linux troubleshooting](../../sre/troubleshooting/linux.md).
+See also: [Linux networking](network-troubleshooting.md), [Linux storage](storage.md), [Linux security](../../security/linux.md), and [Linux boot failures](boot-failures.md).
 
 # References
 

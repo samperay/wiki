@@ -16,20 +16,11 @@ nav:
   - Home: index.md
   - Engineering Fundamentals:
     - Linux:
-      - Basics: engineering-fundamentals/linux/basics.md
+      - Introduction: engineering-fundamentals/linux/intro.md
+      - Boot Failures: engineering-fundamentals/linux/boot-failures.md
+      - Storage: engineering-fundamentals/linux/storage.md
+      - Network Troubleshooting: engineering-fundamentals/linux/network-troubleshooting.md
       - Bash Scripting: engineering-fundamentals/linux/bashscripting.md
-    - Networking:
-      - Networking Study Guide: engineering-fundamentals/networking/index.md
-      - Linux Network Diagnostics: engineering-fundamentals/networking/linux.md
-      - Practice Tracker: engineering-fundamentals/networking/learning.md
-      - Network Performance & Capacity:
-        - Keepalive, Pooling and Timeouts: engineering-fundamentals/networking/performance/keepalive-pooling-timeouts.md
-        - TCP Flow and Congestion Control: engineering-fundamentals/networking/performance/flow-congestion-control.md
-        - Packet Loss and Tail Latency: engineering-fundamentals/networking/performance/packet-loss-tail-latency.md
-        - Latency, Bandwidth and BDP: engineering-fundamentals/networking/performance/latency-bandwidth-bdp.md
-        - Connection Limits and Capacity: engineering-fundamentals/networking/performance/connection-capacity.md
-    - Storage: engineering-fundamentals/storage/index.md
-    - Databases: engineering-fundamentals/databases/index.md
   - Software Engineering:
     - Python:
       - Advanced Concepts: software-engineering/python/concepts.md
@@ -163,9 +154,6 @@ nav:
       - Release Engineering: sre/reliability-engineering/release_engineering.md
       - Chaos Engineering: sre/reliability-engineering/chaos_engineering.md
     - Troubleshooting:
-      - Linux Troubleshooting: sre/troubleshooting/linux.md
-      - Diagnosing Connection Failures: sre/troubleshooting/networking/connection-failure-diagnosis.md
-      - Reading a Packet Capture: sre/troubleshooting/networking/packet-capture-analysis.md
       - Kubernetes Troubleshooting: sre/troubleshooting/kubernetes/overview.md
       - Kubernetes Issues: sre/troubleshooting/kubernetes/issues.md
   - Security & DevSecOps:

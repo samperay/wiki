@@ -2,7 +2,7 @@ Linux troubleshooting is about isolating the failing layer before changing the s
 
 For an SRE, these scenarios matter because a failed boot or locked-out root account can turn a routine maintenance window into an outage. The safest recovery pattern is: capture the exact error, boot into rescue or single-user mode, mount filesystems carefully, take backups before editing, change only the broken configuration, and verify the next boot path.
 
-See also: [Linux basics](../../engineering-fundamentals/linux/basics.md), [Linux networking](../../engineering-fundamentals/networking/linux.md), [Linux security](../../security/linux.md), and [Linux storage](../../engineering-fundamentals/storage/index.md).
+See also: [Linux basics](intro.md), [Linux networking](network-troubleshooting.md), [Linux security](../../security/linux.md), and [Linux storage](storage.md).
 
 ```mermaid
 flowchart TD
@@ -189,4 +189,4 @@ Boot troubleshooting is a chain-of-control problem: firmware hands off to GRUB, 
 
 Login troubleshooting is an identity and session initialization problem. Check credentials, account files, shells, PAM, terminal restrictions, and logs before assuming the account itself is wrong.
 
-See also: [Linux basics](../../engineering-fundamentals/linux/basics.md), [Linux networking](../../engineering-fundamentals/networking/linux.md), [Linux security](../../security/linux.md), and [Linux storage](../../engineering-fundamentals/storage/index.md).
+See also: [Linux basics](intro.md), [Linux networking](network-troubleshooting.md), [Linux security](../../security/linux.md), and [Linux storage](storage.md).

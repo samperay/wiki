@@ -2,7 +2,7 @@
 
 Linux networking troubleshooting is easiest when you move layer by layer: physical link, local Ethernet/ARP, IP addressing and routes, transport ports, DNS, and finally application behavior. For an SRE, this matters because "the website is down" can mean many different things: DNS failure, route loss, firewall filtering, TLS failure, proxy misconfiguration, an overloaded service, or an application dependency problem. A disciplined network checklist prevents guesswork during incidents.
 
-See also: [Linux basics](../linux/basics.md), [Linux security](../../security/linux.md), [Linux troubleshooting](../../sre/troubleshooting/linux.md), and [Linux storage](../storage/index.md).
+See also: [Linux basics](intro.md), [Linux security](../../security/linux.md), [Linux boot failures](boot-failures.md), and [Linux storage](storage.md).
 
 ## OSI/TCP IP
 
@@ -948,7 +948,7 @@ Linux network troubleshooting works best as a layered workflow: validate link st
 
 DNS and proxies are frequent hidden dependencies. Always confirm which resolver answered, whether cache or TTL is involved, whether UDP and TCP port `53` behave differently, and whether proxy ACLs or CONNECT handling are blocking traffic.
 
-See also: [Linux basics](../linux/basics.md), [Linux security](../../security/linux.md), [Linux troubleshooting](../../sre/troubleshooting/linux.md), and [Linux storage](../storage/index.md).
+See also: [Linux basics](intro.md), [Linux security](../../security/linux.md), [Linux boot failures](boot-failures.md), and [Linux storage](storage.md).
 
 
 ## Guided practical lab — Linux network namespaces and routing (Phase 2)
@@ -957,4 +957,4 @@ This page remains the **canonical Linux networking command reference**. For a co
 
 The lab creates two isolated namespaces joined by a veth pair, proves connectivity, disables one interface, inspects route and neighbor evidence, restores the interface, and removes only lab resources. It is intended for an Ubuntu VM; do not run namespace commands on macOS or modify production host routes.
 
-For application-level diagnosis after basic Linux routing is verified, use [connection failure diagnosis](../../sre/troubleshooting/networking/connection-failure-diagnosis.md) and [packet capture analysis](../../sre/troubleshooting/networking/packet-capture-analysis.md).
+After verifying Linux routing, follow the [request path](../../interview-preparation/devops-sre-interviews.md#77-the-journey-of-a-request) and [diagnose upstream failures](../../devops-platform/nginx/failure.md).

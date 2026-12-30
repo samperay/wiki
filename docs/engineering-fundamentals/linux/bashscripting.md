@@ -4,7 +4,7 @@
 
 Bash scripting is the glue language of Linux operations. It is used for deployment hooks, health checks, log cleanup, incident triage, file processing, and small automation tasks that do not justify a larger program. For an SRE, the goal is not just to make a script work once; it is to make failure visible, inputs safe, output predictable, and behavior repeatable.
 
-See also: [Scripting FAQ](#interview-questions_1), [HackerRank Bash practice](#hackerrank), [Linux admin basics](basics.md), and [Linux troubleshooting](../../sre/troubleshooting/linux.md).
+See also: [Scripting FAQ](#interview-questions_1), [HackerRank Bash practice](#hackerrank), [Linux admin basics](intro.md), and [Linux boot failures](boot-failures.md).
 
 ```mermaid
 flowchart TD
@@ -735,7 +735,7 @@ This FAQ is a Bash interview and practice bank. The goal is to recognize common 
 
 [Bash cheat sheet](https://devhints.io/bash)
 
-See also: [Bash overview](#bash-overview), [HackerRank Bash practice](#hackerrank), [Linux admin basics](basics.md), and [Linux troubleshooting](../../sre/troubleshooting/linux.md).
+See also: [Bash overview](#bash-overview), [HackerRank Bash practice](#hackerrank), [Linux admin basics](intro.md), and [Linux boot failures](boot-failures.md).
 
 ```mermaid
 flowchart TD
@@ -1531,7 +1531,7 @@ done
 
 HackerRank shell problems are good drills for standard Unix text-processing tools. Most solutions read from stdin, transform lines, and write to stdout, so the important skill is choosing the smallest correct command and understanding delimiters, fields, character positions, and sort order. For SRE work, these same tools are useful for log triage, quick data cleanup, incident investigation, and shell pipelines.
 
-See also: [Bash overview](#bash-overview), [Scripting FAQ](#interview-questions_1), [Linux admin basics](basics.md), and [Linux troubleshooting](../../sre/troubleshooting/linux.md).
+See also: [Bash overview](#bash-overview), [Scripting FAQ](#interview-questions_1), [Linux admin basics](intro.md), and [Linux boot failures](boot-failures.md).
 
 ```mermaid
 flowchart LR
@@ -1813,7 +1813,7 @@ These commands are small, but they compose into powerful pipelines. Learn what e
 
 For SRE work, the same skills apply to log files, command output, CSV/TSV snippets, and quick incident summaries. Prefer the simplest pipeline that is correct and readable.
 
-See also: [Bash overview](#bash-overview), [Scripting FAQ](#interview-questions_1), [Linux admin basics](basics.md), and [Linux troubleshooting](../../sre/troubleshooting/linux.md).
+See also: [Bash overview](#bash-overview), [Scripting FAQ](#interview-questions_1), [Linux admin basics](intro.md), and [Linux boot failures](boot-failures.md).
 
 
 ## Key Takeaways
@@ -1822,11 +1822,11 @@ Most Bash interview questions are really about safe shell habits: quote variable
 
 For SRE work, prefer scripts that are boring, explicit, and easy to debug. A clever one-liner is useful at a terminal; a production script should be readable six months later during an incident.
 
-See also: [Bash overview](#bash-overview), [HackerRank Bash practice](#hackerrank), [Linux admin basics](basics.md), and [Linux troubleshooting](../../sre/troubleshooting/linux.md).
+See also: [Bash overview](#bash-overview), [HackerRank Bash practice](#hackerrank), [Linux admin basics](intro.md), and [Linux boot failures](boot-failures.md).
 
 
 Bash is powerful because it composes Linux commands quickly. It is dangerous for the same reason: small quoting, redirection, and exit-code mistakes can have large effects.
 
 For SRE-grade scripting, prefer strict mode, explicit validation, quoted variables, meaningful logs, clear exit codes, and focused use of awk/sed for text streams. When data becomes structured or logic becomes complex, move to Python, Go, or a purpose-built tool.
 
-See also: [Scripting FAQ](#interview-questions_1), [HackerRank Bash practice](#hackerrank), [Linux admin basics](basics.md), and [Linux troubleshooting](../../sre/troubleshooting/linux.md).
+See also: [Scripting FAQ](#interview-questions_1), [HackerRank Bash practice](#hackerrank), [Linux admin basics](intro.md), and [Linux boot failures](boot-failures.md).

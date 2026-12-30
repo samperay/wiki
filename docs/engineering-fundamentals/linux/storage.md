@@ -2,7 +2,7 @@
 
 Linux storage administration is about safely presenting block devices, grouping capacity, creating filesystems, mounting them reliably, and understanding failure behavior. LVM gives flexible volume management, while RAID gives performance and/or redundancy across multiple disks. For an SRE, storage work matters because mistakes can cause immediate data loss, long recovery times, degraded application latency, or failed boots.
 
-See also: [Linux basics](../linux/basics.md), [Linux networking](../networking/linux.md), [Linux security](../../security/linux.md), and [Linux troubleshooting](../../sre/troubleshooting/linux.md).
+See also: [Linux basics](intro.md), [Linux networking](network-troubleshooting.md), [Linux security](../../security/linux.md), and [Linux boot failures](boot-failures.md).
 
 ## logical volume manager
 
@@ -196,4 +196,4 @@ LVM is a flexibility layer: it makes storage easier to grow, divide, and manage,
 
 RAID is a resilience and performance layer, not a data protection strategy by itself. Choose RAID levels based on workload behavior, failure tolerance, rebuild risk, and recovery objectives, then monitor the array continuously.
 
-See also: [Linux basics](../linux/basics.md), [Linux networking](../networking/linux.md), [Linux security](../../security/linux.md), and [Linux troubleshooting](../../sre/troubleshooting/linux.md).
+See also: [Linux basics](intro.md), [Linux networking](network-troubleshooting.md), [Linux security](../../security/linux.md), and [Linux boot failures](boot-failures.md).

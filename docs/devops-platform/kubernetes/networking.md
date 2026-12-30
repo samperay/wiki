@@ -1,6 +1,6 @@
 # Kubernetes Networking — Pods, Services, DNS, CNI, Ingress
 
-> **Goal:** Follow one request through the cluster and troubleshoot each network boundary. This page expands the original network namespace and cluster-port notes; protocol fundamentals live in [Networking & Backend Engineering](../../engineering-fundamentals/networking/index.md).
+> **Goal:** Follow one request through the cluster and troubleshoot each network boundary. This page expands the original network namespace and cluster-port notes; protocol fundamentals live in [Linux network troubleshooting](../../engineering-fundamentals/linux/network-troubleshooting.md).
 
 ## LEARN — The request path
 

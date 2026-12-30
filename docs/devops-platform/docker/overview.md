@@ -2,7 +2,7 @@
 
 Docker packages an application and its runtime dependencies into an image, then runs that image as an isolated container process. The core ideas are images, containers, registries, networks, volumes, and Dockerfiles. For an SRE or DevOps engineer, Docker matters because it makes deployments more repeatable, but container reliability still depends on correct process design, storage, networking, logging, resource limits, and image hygiene.
 
-See also: [Docker FAQ](faq.md), [Linux admin basics](../../engineering-fundamentals/linux/basics.md), [Linux networking](../../engineering-fundamentals/networking/linux.md), and [Linux storage](../../engineering-fundamentals/storage/index.md).
+See also: [Docker FAQ](faq.md), [Linux admin basics](../../engineering-fundamentals/linux/intro.md), [Linux networking](../../engineering-fundamentals/linux/network-troubleshooting.md), and [Linux storage](../../engineering-fundamentals/linux/storage.md).
 
 ## Docker architecture
 
@@ -377,11 +377,11 @@ Docker gives a repeatable packaging and runtime model, but it does not remove op
 
 For SRE work, think of a container as an isolated process with a filesystem, network, and runtime configuration. If you can reason about those pieces, Docker behavior becomes much easier to troubleshoot.
 
-See also: [Docker FAQ](faq.md), [Linux admin basics](../../engineering-fundamentals/linux/basics.md), [Linux networking](../../engineering-fundamentals/networking/linux.md), and [Linux storage](../../engineering-fundamentals/storage/index.md).
+See also: [Docker FAQ](faq.md), [Linux admin basics](../../engineering-fundamentals/linux/intro.md), [Linux networking](../../engineering-fundamentals/linux/network-troubleshooting.md), and [Linux storage](../../engineering-fundamentals/linux/storage.md).
 
 
 ## Guided networking lab — bridge DNS, isolation and port publishing (Phase 2)
 
 The Docker network concepts above remain the primary reference. Practice them in the [Docker bridge DNS and port publishing lab](../../hands-on-labs/networking/docker-bridge-dns-port-publishing.md), which creates only prefixed disposable networks and an Nginx container, compares container-to-container DNS with localhost-published access, injects isolation and stopped-backend failures, and cleans up safely.
 
-On Docker Desktop for macOS, containers run inside a Linux VM; do not assume container bridge IPs are directly routable from the Mac host. For deeper DNS and TCP behavior, use the [networking learning hub](../../engineering-fundamentals/networking/index.md).
+On Docker Desktop for macOS, containers run inside a Linux VM; do not assume container bridge IPs are directly routable from the Mac host. For deeper DNS and TCP behavior, use the [Linux network troubleshooting](../../engineering-fundamentals/linux/network-troubleshooting.md).

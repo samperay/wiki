@@ -2,7 +2,7 @@
 
 Docker interview answers should connect container concepts to production operations: networking, persistent storage, image optimization, security, debugging, and CI/CD. A strong answer explains the Docker feature, why it matters, and what can go wrong in real environments. For SRE and DevOps roles, emphasize repeatability, small images, least privilege, observability, and safe rollout.
 
-See also: [Docker overview](overview.md), [Linux networking](../../engineering-fundamentals/networking/linux.md), [Linux storage](../../engineering-fundamentals/storage/index.md), and [Linux security](../../security/linux.md).
+See also: [Docker overview](overview.md), [Linux networking](../../engineering-fundamentals/linux/network-troubleshooting.md), [Linux storage](../../engineering-fundamentals/linux/storage.md), and [Linux security](../../security/linux.md).
 
 ```mermaid
 flowchart TD
@@ -323,9 +323,9 @@ Docker FAQ answers should always include the operational angle. Containers need 
 
 In interviews, explain not only the Docker command but also why you would use it, what it proves, and what failure mode it helps prevent or debug.
 
-See also: [Docker overview](overview.md), [Linux networking](../../engineering-fundamentals/networking/linux.md), [Linux storage](../../engineering-fundamentals/storage/index.md), and [Linux security](../../security/linux.md).
+See also: [Docker overview](overview.md), [Linux networking](../../engineering-fundamentals/linux/network-troubleshooting.md), [Linux storage](../../engineering-fundamentals/linux/storage.md), and [Linux security](../../security/linux.md).
 
 
 ## Practical Docker networking investigation (Phase 2)
 
-For a reproducible exercise covering user-defined bridge DNS, isolated networks, published ports, a stopped backend and recovery, follow the [Docker networking troubleshooting lab](../../hands-on-labs/networking/docker-bridge-dns-port-publishing.md). Keep this FAQ for Docker-specific commands; use [connection failure diagnosis](../../sre/troubleshooting/networking/connection-failure-diagnosis.md) for the protocol-level evidence workflow.
+For a reproducible exercise covering user-defined bridge DNS, isolated networks, published ports, a stopped backend and recovery, follow the [Docker networking troubleshooting lab](../../hands-on-labs/networking/docker-bridge-dns-port-publishing.md). Keep this FAQ for Docker-specific commands; use [connection failure diagnosis](../../engineering-fundamentals/linux/network-troubleshooting.md#website-down) for the protocol-level evidence workflow.
