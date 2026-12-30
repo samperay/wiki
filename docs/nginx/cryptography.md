@@ -1,183 +1,119 @@
-# TLS and certificates
+# Nginx TLS and certificates
 
-[Course map](start.md) · [Related practical lesson](https-lab.md)
+[Course map](start.md) · [HTTPS and renewal lab](https-lab.md) · [Access control](access_control.md)
 
-## TL;DR
+An HTTPS request can fail before it has a URL path that Nginx can route. Start by deciding whether the client reached TCP, completed TLS or received an HTTP response. Each stage has different evidence.
 
-Cryptography in Nginx usually means TLS: proving server identity with certificates, negotiating encryption, protecting data in transit, and managing certificate lifecycle. Asymmetric cryptography solves identity and key agreement; symmetric cryptography protects bulk data after the handshake. For an SRE, TLS matters because expired certificates, missing intermediates, weak protocols, hostname mismatch, or broken OCSP behavior can take a site down even when the application is healthy.
+## Find the right exercise
 
-See also: [HTTP protocol](http_protocol.md), [Nginx overview](nginx_overview.md), [Reverse proxy](reverse_proxy.md), [Access control](access_control.md), [HTTP compression](http_compression.md), and [Logging](logging.md).
+| Goal | Where to go |
+| --- | --- |
+| Install Nginx and understand its configuration | [First request](first-request.md) |
+| Create a self-signed certificate and renew it | [Lesson 5](https-lab.md#issue-a-disposable-server-certificate) |
+| Build a root CA, intermediate CA and server chain | [PKI workshop](../linux/admin/pki.md) |
+| Diagnose a running listener | [Live checks below](#diagnosis) |
+| Restrict access after TLS succeeds | [Protect an HTTPS file](access_control.md#lab) |
 
-## asymmetric cryptography
+## Follow the handshake
 
-Asymmetric public-key encryption, often called asymmetric cryptography or public-key cryptography, uses pairs of keys: a public key and a private key. Unlike symmetric encryption, where the same key is used for both encryption and decryption, asymmetric encryption uses different keys for these operations. This enables systems to prove identity and exchange secrets without first sharing a secret key over the network.
-
-Each user or server generates a key pair: a public key and a private key. The public key can be shared with anyone who needs to verify or encrypt data for that identity. The private key must remain secret and should be protected with strict filesystem permissions, secret management, and limited operational access.
-
-```mermaid
-flowchart LR
-    A[Public key: shareable] --> C[Encrypt or verify]
-    B[Private key: secret] --> D[Decrypt or sign]
-    C --> E[Secure communication and identity]
-    D --> E
-```
-
-### Encryption
-
-- When User A wants to send a secure message to User B, User A uses User B's public key to encrypt the message.
-- The encryption process uses mathematical algorithms that are easy to perform in one direction with the public key but computationally difficult to reverse without the corresponding private key.
-
-In TLS, modern handshakes typically do not encrypt the full session key directly with the server public key in the old RSA style. Instead, they commonly use ephemeral key exchange such as ECDHE to agree on shared secrets while the certificate proves server identity. The important operational idea remains: the private key must stay private, and the certificate binds a public key to a hostname.
-
-### Decryption
-
-- User B receives the encrypted message and uses their private key to decrypt it.
-- Since the private key is kept secret, only User B can decrypt the message.
-
-Private key exposure is a serious incident. If an Nginx TLS private key is leaked, rotate the key and certificate, revoke the old certificate where possible, and investigate how the key was accessed.
-
-Because of its advantages, asymmetric cryptography is used in a variety of protocols such as PGP, SSH, Bitcoin, TLS, and S/MIME.
-
-## https
-
-HTTPS is HTTP over TLS. It protects confidentiality, integrity, and server identity for web traffic. Nginx commonly terminates HTTPS at the edge, then either serves content locally or proxies the request to upstream applications.
+For a typical full TLS 1.3 handshake with server authentication, the client and Nginx agree on keys and verify the server before exchanging application data.
 
 ```mermaid
 sequenceDiagram
-    participant B as Browser
+    participant C as Client
     participant N as Nginx
-    B->>N: ClientHello: supported TLS versions/ciphers
-    N-->>B: ServerHello + certificate
-    B->>B: Validate certificate chain and hostname
-    B->>N: Key exchange / handshake messages
-    N-->>B: Handshake complete
-    B->>N: Encrypted HTTP request
-    N-->>B: Encrypted HTTP response
+    participant G as Gateway
+    C->>N: TCP connection and TLS ClientHello with SNI
+    N-->>C: ServerHello and key share
+    N-->>C: Encrypted handshake with certificate and proof
+    C->>C: Verify chain, name, validity and signature
+    C->>N: Finished, then encrypted HTTP request
+    N->>G: HTTP over loopback in this lab
+    G-->>N: HTTP response
+    N-->>C: Encrypted response
 ```
 
-### handshake
+- **SNI** gives the server the requested hostname during TLS. An HTTP Host header arrives later. Changing it cannot repair a certificate already selected for another name.
+- **Authentication** uses the certificate's public key to verify the server's signature over handshake data. The private key stays with the server.
+- **Key agreement** lets both sides derive traffic keys. A server with an RSA certificate can still use ephemeral Diffie–Hellman key agreement in TLS 1.3.
+- **Record protection** uses symmetric authenticated encryption for application traffic. A valid certificate alone says nothing about the application’s permissions or health.
 
-- When a user's browser initiates a connection to a website over HTTPS, a process called the SSL/TLS handshake begins.
-- The browser requests a secure connection to the server, and the server responds by sending its SSL/TLS certificate to the browser.
-- The certificate contains the server's public key and information about the website, including the domain name and the certificate authority (CA) that issued the certificate.
-- The browser verifies the certificate to ensure it is valid and trusted. This verification involves checking the certificate's digital signature against a list of trusted CAs stored in the browser or operating system, ensuring the certificate has not expired, and confirming that the domain name matches the one the user is trying to connect to.
+## Read the deployed configuration
 
-For SREs, the certificate chain is a frequent failure point. If the server sends only the leaf certificate and omits required intermediate certificates, some clients may fail TLS validation even though browsers on your laptop appear to work.
+In the [gateway lab](gateway.md), the TLS listener is on 8443 and the gateway is on 8085. An HTTPS request to 8443 passes through two separate connections.
 
-### key exchange
+| Directive | What to verify |
+| --- | --- |
+| `listen 127.0.0.1:8443 ssl` | The intended process owns the right address and port |
+| `server_name localhost` | The client supplies the expected SNI name |
+| `ssl_certificate` | The server file contains the leaf first, followed by required intermediates in order |
+| `ssl_certificate_key` | The private key corresponds to the leaf and is readable by the master |
+| `ssl_protocols` | The allowed versions overlap with the client and installed TLS library |
+| `proxy_pass http://…` | The next connection is plaintext, even when the original client used HTTPS |
 
-- After verifying the certificate, the browser and server establish shared key material for the session.
-- In older RSA key exchange, the browser could generate a session key, encrypt it with the server's public key from the certificate, and send it to the server.
-- In modern TLS, especially TLS 1.2 with ECDHE and TLS 1.3, both sides use ephemeral key exchange to derive shared secrets without sending the final symmetric key over the network.
-- The server uses its private key to prove identity during the handshake.
+The root normally lives in the client's trust store. Sending a root certificate from the server does not cause a client to trust it. With a self-signed lab certificate, the client explicitly trusts that certificate for a particular command.
 
-Ephemeral key exchange provides forward secrecy. If the server private key is compromised later, old captured traffic should still be protected when forward-secret cipher suites were used.
+For an HTTPS upstream, configure upstream verification separately. Review `proxy_ssl_verify on`, `proxy_ssl_trusted_certificate`, `proxy_ssl_server_name on` and `proxy_ssl_name` together. The name must match the upstream certificate, which can differ from the Nginx upstream group label.
 
-### data transfer
+## Diagnose a live listener {#diagnosis}
 
-- Once the secure connection is established, data transferred between the browser and server is encrypted using symmetric encryption with the negotiated session keys.
-- Symmetric encryption is used for bulk data because it is much faster than asymmetric encryption.
-- This encryption ensures that if an attacker intercepts the data, they cannot decipher it without the session keys.
+Use the Ubuntu shell from [Lesson 5](https-lab.md) before cleanup. These read-only checks work with either lab certificate after a successful reload.
 
-Nginx TLS settings should be version-controlled and reviewed. Disable obsolete protocols such as SSLv2, SSLv3, TLS 1.0, and TLS 1.1 unless legacy requirements explicitly force an exception.
-
-## install certs
-
-Certbot can request and install Let's Encrypt certificates for Nginx. This is useful for public domains that can complete HTTP-01 or DNS-01 validation. In production, automate renewal and alert well before expiry.
+### 1. Verify the exact name and trust source
 
 ```bash
-# Install the Certbot Nginx plugin, request a certificate, validate Nginx config, and restart Nginx.
-yum install certbot-nginx
-certbot --nginx -d yourdomain.com
-
-# configure your configurations
-# will add ssl_certs in the nginx.conf..
-
-nginx -t
-systemctl restart nginx
+cd "$LAB"
+CERT=$(awk '$1=="ssl_certificate" {gsub(/;/,"",$2); print $2; exit}' tls.conf)
+KEY=$(awk '$1=="ssl_certificate_key" {gsub(/;/,"",$2); print $2; exit}' tls.conf)
+openssl s_client -connect 127.0.0.1:8443 \
+    -servername localhost -verify_hostname localhost \
+    -verify_return_error -CAfile "$CERT" -showcerts </dev/null
 ```
 
-After installing certificates, verify the live endpoint from a client perspective.
+Look for `Verify return code: 0 (ok)`. The connection uses an IP address while the client sends and verifies the DNS name `localhost`. The list shown by `-showcerts` is what the server sent. It does not by itself demonstrate successful validation.
+
+### 2. Check the files without exposing the private key
 
 ```bash
-# Inspect the served certificate chain and TLS handshake from the command line.
-openssl s_client -connect yourdomain.com:443 -servername yourdomain.com
+openssl x509 -in "$CERT" -noout -subject -issuer -dates -ext subjectAltName
+openssl pkey -in "$KEY" -check -noout
+openssl x509 -in "$CERT" -pubkey -noout > logs/cert-public.pem &&
+openssl pkey -in "$KEY" -pubout > logs/key-public.pem &&
+diff -u logs/cert-public.pem logs/key-public.pem && echo "Public keys match"
 ```
 
-For Nginx, the certificate file should usually include the full chain, not just the leaf certificate. The private key file should be readable only by root or the Nginx runtime model required by your distribution.
+Expect the DNS entry `localhost` and matching public keys. These checks establish that the files form a pair. To establish which certificate the listener actually serves, use the [live fingerprint comparison](https-lab.md#renew-and-prove-what-changed).
 
-## certs revokcations
+### 3. Change only one variable
 
-Certificate revocation is the process of marking a certificate as no longer trustworthy before its expiration date. This may happen after private key compromise, mistaken issuance, domain ownership changes, or CA policy events. Revocation is important, but real-world client behavior varies, so do not rely on revocation alone as your only response to a key compromise.
+```bash
+for version in -tls1_2 -tls1_3; do
+    openssl s_client -brief "$version" -connect 127.0.0.1:8443 \
+        -servername localhost -verify_hostname localhost \
+        -verify_return_error -CAfile "$CERT" </dev/null
+done
+```
 
-### CRL
+The lab enables both versions. Check the negotiated protocol and verification result for each run. If one fails, compare `openssl version` with `nginx -V` and the active listener configuration. A local unsupported option differs from a server rejecting the handshake.
 
-Certificate Revocation List (CRL) is a method used by CAs to maintain a list of revoked digital certificates.
+## Diagnose by symptom
 
-### working
+| Observation | First check | Likely next action |
+| --- | --- | --- |
+| Connection refused | Listener address and process | Restore the listener before looking at certificates |
+| Unknown issuer | Chain sent by the server and client trust roots | Supply the missing intermediate or correct the client trust source |
+| Hostname mismatch | Requested name, SNI and SAN | Use the intended name or reissue for the right identities |
+| Certificate expired or not yet valid | Validity window and system clock | Correct time or deploy a valid replacement |
+| Reload fails with key mismatch | Compare the public keys | Restore a matching certificate and key pair |
+| Browser succeeds but an automation job fails | Trust store and hostname inside the job runtime | Test from that runtime with its configured CA bundle |
+| TLS succeeds, then 502 | Nginx upstream address and error log | [Investigate the gateway connection](failure.md) |
 
-- The CA periodically publishes a CRL, which contains the serial numbers of certificates revoked before their expiration date.
-- When a user wants to verify the validity of a certificate, they can check the CRL to see if the certificate's serial number is listed as revoked.
-- CRLs are typically distributed and accessed via HTTP, LDAP, or other protocols.
+## Renewal, revocation and client identity
 
-### drawbacks
+A certificate can be within its validity window and still be revoked. A CRL publishes a signed list of revoked certificates. OCSP provides status for an individual certificate. Stapling lets a server supply a signed OCSP response when the issuer and deployment support it. Check the issuer's current facilities and the client's verification policy before relying on either mechanism.
 
-- CRLs can become large and cumbersome to manage, especially for CAs with a large number of certificates.
-- There can be delays between when a certificate is revoked and when it appears on the CRL, leaving a window of vulnerability.
-- Frequent downloads of large CRLs can lead to network congestion and performance issues.
+If a private key is exposed, replace it, obtain a new certificate, revoke the affected certificate through the issuer where applicable and verify the replacement on each listener. A routine reload alone cannot invalidate a stolen key.
 
-### OCSP
+**Interview question.** Does HTTPS identify the caller? Ordinary server-authenticated TLS proves the server's identity to the client. Mutual TLS also verifies a client certificate. The application still needs a policy mapping that identity to permitted actions.
 
-Online Certificate Status Protocol (OCSP) provides a near real-time method for checking the revocation status of a digital certificate.
-
-### working
-
-- When a user wants to verify a certificate, their system sends a request to the CA's OCSP responder, providing the certificate's serial number.
-- The OCSP responder checks its records to see if the certificate is still valid or has been revoked.
-- The responder sends a response back to the user's system indicating the current status of the certificate, such as valid, revoked, or unknown.
-- OCSP provides more timely validation, reducing the window of vulnerability compared to CRLs.
-- It can be more efficient than downloading and parsing large CRLs, especially for individual certificate checks.
-
-### drawbacks
-
-- OCSP requests can introduce additional latency into certificate validation, especially if the OCSP responder is slow.
-- OCSP relies on the availability and reliability of the CA's OCSP responder. If the responder is unavailable, validation may fail or become soft-failed depending on client behavior.
-- OCSP requests can leak information about which certificates a user is accessing, potentially compromising privacy.
-
-OCSP stapling can reduce client latency and privacy leakage by having the server periodically fetch an OCSP response and staple it to the TLS handshake. Nginx supports OCSP stapling when configured with the correct certificate chain and resolver.
-
-## Common Pitfalls
-
-- Installing only the leaf certificate instead of the full certificate chain.
-- Letting certificates expire without alerting and automated renewal.
-- Forgetting the `-servername` SNI flag when testing with `openssl s_client`.
-- Storing private keys with broad permissions or in source control.
-- Using obsolete TLS protocols or weak cipher suites.
-- Assuming certificate revocation works consistently across all clients.
-- Terminating TLS at Nginx and then sending sensitive traffic to upstreams over an untrusted network.
-
-## Interview Questions
-
-- What is the difference between symmetric and asymmetric cryptography?
-- Why does TLS use both asymmetric and symmetric cryptography?
-- What is inside an X.509 certificate?
-- What does a browser validate during an HTTPS handshake?
-- What is a certificate chain?
-- What is SNI, and why does it matter?
-- What is forward secrecy?
-- What is the difference between CRL and OCSP?
-- What is OCSP stapling?
-- How would you troubleshoot a certificate mismatch or expired certificate in Nginx?
-
-## Key Takeaways
-
-TLS is both cryptography and operations. Nginx must serve the right certificate chain, protect private keys, support safe protocols, and renew certificates before expiry.
-
-Asymmetric cryptography proves identity and helps establish secrets; symmetric cryptography protects the actual data stream efficiently. Certificate lifecycle, validation, and revocation behavior are just as important as the handshake itself.
-
-See also: [HTTP protocol](http_protocol.md), [Nginx overview](nginx_overview.md), [Reverse proxy](reverse_proxy.md), [Access control](access_control.md), [HTTP compression](http_compression.md), and [Logging](logging.md).
-
-
-## Service-to-service mTLS and certificate rotation
-
-For two-way service identity and trust overlap, read [mTLS and certificate rotation](../networking/security/mtls-certificate-rotation.md). For server certificate verification, try the [HTTPS lab](https-lab.md).
+[Nginx TLS configuration](https://nginx.org/en/docs/http/configuring_https_servers.html) · [SSL module](https://nginx.org/en/docs/http/ngx_http_ssl_module.html) · [Upstream TLS settings](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_ssl_verify)

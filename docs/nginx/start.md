@@ -46,7 +46,8 @@ All three listeners belong to one Nginx instance. For the first experiment A and
 | Configuration | [Processes and contexts](nginx_overview.md), [reverse proxy](reverse_proxy.md) | Follow a request through `http → server → location` |
 | Availability | [Load balancing](load_balancer.md), [logging](logging.md) | Compare client and upstream status |
 | Performance | [Caching](caching.md), [compression](http_compression.md) | Compare a cached object with a smaller representation |
-| Security | [Access control](access_control.md), [TLS](cryptography.md) | Distinguish caller authorization from server authentication |
+| Access control | [Address rules, passwords and request limits](access_control.md) | [Explain a 401, 403 and 200](access_control.md#lab) |
+| TLS and certificates | [Handshake, chains and verification](cryptography.md) | [Create and renew a certificate](https-lab.md) or [inspect a live listener](cryptography.md#diagnosis) |
 
 Use the numbered lessons for the working configuration. The reference articles also describe other deployments with different paths and ports.
 

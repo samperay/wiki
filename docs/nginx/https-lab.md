@@ -84,4 +84,4 @@ The served fingerprint must match `second.crt` and the users route must reach B.
 
 **Rollback practice.** While the first certificate is still valid, restore `cp original.tls tls.conf`, run `apply_lab` and check `live_cert` and the original trusted curl command. In production, validate every endpoint from a client network, including SNI and the chain. Coordinate trust distribution before switching issuers.
 
-[Next · Incident practice and cleanup →](operations.md) · [SSL module](https://nginx.org/en/docs/http/ngx_http_ssl_module.html) · [Mutual TLS and rotation](../networking/security/mtls-certificate-rotation.md)
+[Next · Incident practice and cleanup →](operations.md) · [SSL module](https://nginx.org/en/docs/http/ngx_http_ssl_module.html) · [Diagnose TLS failures](cryptography.md#diagnosis)

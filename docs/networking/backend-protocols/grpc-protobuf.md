@@ -61,7 +61,7 @@ curl --version
 - Bound stream duration, message size and concurrent streams.
 - Measure latency and error rates by RPC method and destination.
 
-Related: [HTTP protocol](../../nginx/http_protocol.md), [connection pooling](../performance/keepalive-pooling-timeouts.md), [mTLS](../security/mtls-certificate-rotation.md).
+Related: [HTTP protocol](../../nginx/http_protocol.md), [connection pooling](../performance/keepalive-pooling-timeouts.md), [TLS trust and identity](../../nginx/cryptography.md).
 
 ## My Architecture Review — Solutions & Doubts
 

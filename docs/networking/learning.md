@@ -30,8 +30,6 @@
 
 | Topic | Documentation | Hands-on status |
 | --- | --- | --- |
-| [mTLS and certificate rotation](security/mtls-certificate-rotation.md) | Published in Phase 4 branch | Not yet verified |
-| [NAT and proxy identity](security/nat-proxies-source-addresses.md) | Published in Phase 4 branch | Not yet verified |
 | [gRPC and Protobuf](backend-protocols/grpc-protobuf.md) | Published in Phase 4 branch | Not yet verified |
 | [QUIC and HTTP/3](backend-protocols/quic-http3.md) | Published in Phase 4 branch | Not yet verified |
 | [WebSockets, SSE and long polling](backend-protocols/realtime-communication.md) | Published in Phase 4 branch | Not yet verified |

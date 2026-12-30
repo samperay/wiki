@@ -39,20 +39,20 @@ location = /demo.txt {
     expires 1m;
     try_files $uri =404;
 }
-location = /restricted { deny all; }
 NG
 apply_lab
 for encoding in identity gzip; do
     curl -sS -H "Accept-Encoding: $encoding" -D - -o /dev/null \
         -w 'downloaded %{size_download} bytes\n' http://127.0.0.1:8080/demo.txt
 done
-curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080/restricted
-tail -3 logs/access.log
+tail -2 logs/access.log
 cp before-assets.routes routes.conf
 apply_lab
 ```
 
-Expect a smaller gzip transfer, `Content-Encoding: gzip` on the compressed response, cache freshness of about 60 seconds and a 403 on the denied path. Neither curl process maintains a shared browser cache. A freshness header does not establish a reverse-proxy cache hit. For that, instrument `$upstream_cache_status` and verify that an eligible repeated request reaches HIT without an extra backend request. Avoid shared caching for private responses.
+Expect a smaller gzip transfer, `Content-Encoding: gzip` on the compressed response and cache freshness of about 60 seconds. Neither curl process maintains a shared browser cache. A freshness header does not establish a reverse-proxy cache hit. For that, instrument `$upstream_cache_status` and verify that an eligible repeated request reaches HIT without an extra backend request. Avoid shared caching for private responses.
+
+For an optional exercise before cleanup, [protect a real file and diagnose 401 and 403 responses](access_control.md#lab).
 
 ## Two independent drills
 

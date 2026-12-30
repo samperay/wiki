@@ -239,4 +239,4 @@ For the distinction between connect timeout, pool acquisition, idle keepalive, r
 
 ## Trusted proxy boundaries and client addresses
 
-Do not assume a forwarded IP header is authenticated. A direct caller can forge `X-Forwarded-For` unless the trusted edge normalizes headers and the application trusts only configured proxy hops. See [NAT, proxies and source-address identity](../networking/security/nat-proxies-source-addresses.md) for a safe header-spoofing demonstration and a diagnostic workflow. Use authenticated user/service identity for authorization rather than an unvalidated IP header.
+Do not assume a forwarded IP header is authenticated. A direct caller can forge `X-Forwarded-For` unless the trusted edge normalizes headers and the application trusts only configured proxy hops. See [access rules behind a proxy](access_control.md#behind-a-proxy) before using a client address in an allowlist. Use authenticated user/service identity for authorization rather than an unvalidated IP header.

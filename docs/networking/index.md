@@ -42,7 +42,7 @@ These existing pages remain authoritative for their respective implementations:
 
 - [Linux networking: interfaces, routing and ARP](../linux/admin/networking.md)
 - [Nginx reverse proxy](../nginx/reverse_proxy.md) and [load balancing](../nginx/load_balancer.md)
-- [Nginx TLS and cryptography](../nginx/cryptography.md)
+- [Nginx TLS and certificates](../nginx/cryptography.md)
 - [Kubernetes networking](../docker_k8/k8/networking.md)
 - [SRE observability](../sre/observability.md)
 
@@ -78,8 +78,6 @@ These are protocol and reliability references; [Nginx load balancing](../nginx/l
 
 | Topic | What you will learn |
 | --- | --- |
-| [mTLS and certificate rotation](security/mtls-certificate-rotation.md) | Service identity, CA trust, rotation overlap |
-| [NAT, proxies and source addresses](security/nat-proxies-source-addresses.md) | SNAT/DNAT, trusted forwarding headers, egress boundaries |
 | [gRPC and Protocol Buffers](backend-protocols/grpc-protobuf.md) | HTTP/2 RPC, schemas, streaming, deadlines |
 | [QUIC and HTTP/3](backend-protocols/quic-http3.md) | UDP transport, TLS 1.3, multiplexing and fallback |
 | [WebSockets, SSE and long polling](backend-protocols/realtime-communication.md) | Choosing realtime communication patterns |
@@ -92,6 +90,6 @@ These extend—not replace—the existing [Nginx cryptography](../nginx/cryptogr
 - **Phase 1 — Foundations & diagnosis:** the four pages above.
 - **Phase 2 — Networking:** Linux namespaces and Docker bridge exercises.
 - **Phase 3 — Backend performance:** connection reuse, timeouts, congestion, loss, latency and capacity.
-- **Phase 4 — Security and protocols:** mTLS, proxy identity, gRPC, QUIC and realtime communication.
+- **Phase 4 — Security and protocols:** HTTPS, gRPC, QUIC and realtime communication.
 
 **Documentation is not evidence of practice.** Update [learning.md](learning.md) only after you personally execute and verify a lab.

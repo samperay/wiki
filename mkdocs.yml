@@ -30,8 +30,6 @@ nav:
         - Latency, Bandwidth and BDP: networking/performance/latency-bandwidth-bdp.md
         - Connection Limits and Capacity: networking/performance/connection-capacity.md
     - Storage: linux/admin/storage.md
-    - Databases:
-      - PostgreSQL Setup & Installation: db/postgresql/install.md
   - Software Engineering:
     - Python:
       - Advanced Concepts: programming/python/concepts.md
@@ -139,6 +137,8 @@ nav:
         - Static Assets: nginx/static_assets.md
         - Logging: nginx/logging.md
         - HTTP Compression: nginx/http_compression.md
+        - Access Control: nginx/access_control.md
+        - TLS and Certificates: nginx/cryptography.md
   - Cloud Architecture:
     - AWS:
       - Cloud Practitioner Summary: cloud/aws/practitioner/summary.md
@@ -172,12 +172,7 @@ nav:
   - Security & DevSecOps:
     - Linux Security: linux/admin/security.md
     - Kubernetes Security: docker_k8/k8/security.md
-    - Network Security:
-      - Public Key Infrastructure: linux/admin/pki.md
-      - mTLS and Certificate Rotation: networking/security/mtls-certificate-rotation.md
-      - NAT, Proxies and Client Identity: networking/security/nat-proxies-source-addresses.md
-      - Nginx Access Control: nginx/access_control.md
-      - Nginx Cryptography: nginx/cryptography.md
+    - Public Key Infrastructure: linux/admin/pki.md
     - Vault:
       - Introduction: secretmgmt/vault/vault_overview.md
       - Architecture: secretmgmt/vault/vault_architecture.md

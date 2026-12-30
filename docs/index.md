@@ -57,7 +57,7 @@ flowchart LR
 
 ## Technical reference library
 
-Browse the navigation for Python, Linux, Docker, Kubernetes, Nginx, cloud, CI/CD, monitoring, system design, security, databases, AI, and more. Use the search bar to find a command, explanation, or troubleshooting pattern quickly.
+Browse the navigation for Python, Linux, Docker, Kubernetes, Nginx, cloud, CI/CD, monitoring, system design, security, AI, and more. Use the search bar to find a command, explanation, or troubleshooting pattern quickly.
 
 ## Beyond the technical work
 
