@@ -716,7 +716,7 @@ flowchart LR
 
 1. Create a custom VPC with public and private subnets.
 
-![proxy_vpc](../linux/proxy_vpc.png)
+![proxy_vpc](../../images/proxy_vpc.png)
 
 2. Create an EC2 instance, for example Ubuntu 24.04, in the public subnet with a public IP address attached. Allow security group access from your client IP to port `22` for SSH and port `3128` for Squid. Only allow port `443` if you have a specific service listening on the proxy host; the proxy itself listens on `3128`.
 

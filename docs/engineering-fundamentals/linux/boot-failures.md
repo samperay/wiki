@@ -1,5 +1,3 @@
-## TL;DR
-
 Linux troubleshooting is about isolating the failing layer before changing the system. Boot failures usually involve firmware, GRUB, kernel/initramfs, root filesystem discovery, `/etc/fstab`, or PID 1. Login failures usually involve credentials, shell configuration, PAM, `/etc/passwd`, `/etc/shadow`, or terminal restrictions.
 
 For an SRE, these scenarios matter because a failed boot or locked-out root account can turn a routine maintenance window into an outage. The safest recovery pattern is: capture the exact error, boot into rescue or single-user mode, mount filesystems carefully, take backups before editing, change only the broken configuration, and verify the next boot path.
