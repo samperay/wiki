@@ -1,3 +1,7 @@
+# Reverse proxy routing
+
+[Course map](start.md) · [Related practical lesson](gateway.md)
+
 ## TL;DR
 
 A reverse proxy receives client requests and retrieves resources on behalf of the client from one or more backend servers. In Nginx, reverse proxying is primarily configured with `proxy_pass`, plus headers, timeouts, buffering, TLS, and logging controls. For an SRE, reverse proxies matter because they sit between users and applications, shaping reliability, observability, security, routing, and failure modes.
@@ -39,22 +43,9 @@ Example lab topology:
 - 2nd server: Application Server (`192.168.56.11`)
 - 3rd server: Authentication Server (`192.168.56.12`)
 
-### BaseConfigurations for all 3 servers
+### Prepare the three hosts
 
-Install Nginx and start the service on all three servers.
-
-```bash
-# Install Nginx from the official RPM, start it, enable it, and reboot after SELinux mode change.
-yum install -y wget net-tools
-wget https://nginx.org/packages/rhel/7/x86_64/RPMS/nginx-1.20.1-1.el7.ngx.x86_64.rpm
-yum -y install nginx-1.20.1-1.el7.ngx.x86_64.rpm
-systemctl start nginx
-systemctl enable nginx
-setenforce 0
-reboot
-```
-
-For a real production system, avoid disabling SELinux as a default fix. Instead, inspect denials and configure the correct SELinux context or boolean. It is disabled here only because the original lab is focused on reverse proxy behavior.
+This example assumes three isolated hosts. Use the distribution package for each supported OS. Keep SELinux enforcing. Check audit denials and approved policy if upstream connections fail. For a single machine, use the [loopback proxy workshop](balance.md).
 
 ### application server
 

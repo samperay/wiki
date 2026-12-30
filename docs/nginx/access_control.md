@@ -1,3 +1,7 @@
+# Access control and limits
+
+[Course map](start.md) · [Related practical lesson](operations.md)
+
 ## TL;DR
 
 Nginx access control limits who can reach a resource, how fast they can consume it, and whether they must authenticate first. Common controls include IP allowlists/denylists, bandwidth limits, connection limits, and HTTP Basic Auth. For an SRE, these controls matter because they can protect sensitive endpoints and stabilize traffic, but misconfiguration can also lock out users, hide real client IPs, or create confusing `401`, `403`, and `429` behavior.

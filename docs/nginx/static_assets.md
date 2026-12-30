@@ -1,3 +1,7 @@
+# Static file delivery
+
+[Course map](start.md) · [Related practical lesson](operations.md)
+
 ## TL;DR
 
 Static assets are files such as CSS, JavaScript, images, fonts, and downloads that can usually be served directly by Nginx without involving the upstream application. Serving static assets from Nginx reduces upstream load, improves latency, and makes caching easier. For an SRE, static asset handling matters because bad paths, stale assets, missing cache headers, or excessive upstream asset traffic can hurt both performance and reliability.

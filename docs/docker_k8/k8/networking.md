@@ -112,7 +112,7 @@ The legacy 10251/10252 ports in the original notes correspond to older insecure 
 7. If cross-node only, inspect CNI health and node-to-node path.
 8. If external only, inspect Ingress controller, Service type, host resolution and node access.
 
-**Practice all steps in one self-contained environment:** [Kubernetes Service, DNS & NetworkPolicy lab](../../networking/labs/kubernetes-service-dns-networkpolicy.md).
+**Continue practicing:** [Kubernetes troubleshooting](troubleshooting/overview.md) and [projects](k8projects.md).
 
 ## Useful Linux network commands (from the original notes)
 

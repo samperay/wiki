@@ -1,3 +1,7 @@
+# HTTP compression
+
+[Course map](start.md) · [Related practical lesson](operations.md)
+
 ## TL;DR
 
 HTTP compression reduces response size by compressing eligible content before sending it to the client. Clients advertise supported encodings with `Accept-Encoding`, and servers respond with `Content-Encoding` when compression is applied. For an SRE, compression matters because it can reduce bandwidth and improve latency, but overly aggressive compression can waste CPU, break already-compressed assets, or complicate caching.

@@ -122,14 +122,23 @@ nav:
       - Overview: docker_k8/istio/istio_overview.md
       - Traffic Management: docker_k8/istio/traffic_mgmt.md
     - Nginx:
-      - Web Server: nginx/webserver_overview.md
-      - Nginx Overview: nginx/nginx_overview.md
-      - Reverse Proxy: nginx/reverse_proxy.md
-      - Load Balancer: nginx/load_balancer.md
-      - Caching: nginx/caching.md
-      - Static Assets: nginx/static_assets.md
-      - Logging: nginx/logging.md
-      - HTTP Compression: nginx/http_compression.md
+      - Start Here: nginx/start.md
+      - Guided Labs:
+        - 01 · Install and Serve HTTP: nginx/first-request.md
+        - 02 · Proxy and Balance: nginx/balance.md
+        - 03 · Timeouts and Failover: nginx/failure.md
+        - 04 · API Gateway Routing: nginx/gateway.md
+        - 05 · HTTPS and Renewal: nginx/https-lab.md
+        - 06 · Operations and Cleanup: nginx/operations.md
+      - Reference:
+        - Web Server: nginx/webserver_overview.md
+        - Nginx Overview: nginx/nginx_overview.md
+        - Reverse Proxy: nginx/reverse_proxy.md
+        - Load Balancer: nginx/load_balancer.md
+        - Caching: nginx/caching.md
+        - Static Assets: nginx/static_assets.md
+        - Logging: nginx/logging.md
+        - HTTP Compression: nginx/http_compression.md
   - Cloud Architecture:
     - AWS:
       - Cloud Practitioner Summary: cloud/aws/practitioner/summary.md
@@ -205,12 +214,10 @@ nav:
       - Career Discussions (private): https://github.com/samperay/career-discussion
   - Hands-on Labs:
     - Browse Labs & Projects: labs/index.md
+    - Nginx Guided Labs: https://samperay.github.io/wiki/nginx/start/
     - Networking Labs:
       - Linux Namespaces and Routing: networking/labs/linux-routing-namespaces.md
       - Docker Bridge DNS and Port Publishing: networking/labs/docker-bridge-dns-port-publishing.md
-      - Kubernetes Service DNS and NetworkPolicy: networking/labs/kubernetes-service-dns-networkpolicy.md
-      - Backend Saturation and p99: networking/labs/backend-timeouts-p99-capacity.md
-      - Local mTLS Identity: networking/labs/mtls-local-service-identity.md
     - Kubernetes Projects: docker_k8/k8/k8projects.md
     - AWS Projects:
       - Project Catalog: cloud/aws/projects/toc.md

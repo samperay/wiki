@@ -15,7 +15,6 @@
 | --- | --- | --- | --- |
 | [Linux namespaces and routing](labs/linux-routing-namespaces.md) | Published in Phase 2 branch | Not yet verified | |
 | [Docker bridge DNS and port publishing](labs/docker-bridge-dns-port-publishing.md) | Published in Phase 2 branch | Not yet verified | |
-| [Kubernetes Service, DNS and NetworkPolicy](labs/kubernetes-service-dns-networkpolicy.md) | Published in Phase 2 branch | Not yet verified | |
 
 ## Phase 3 — Backend performance (documentation published, labs unverified)
 
@@ -26,7 +25,6 @@
 | [Packet loss and tail latency](performance/packet-loss-tail-latency.md) | Published in Phase 3 branch | Not yet verified |
 | [Bandwidth–delay product](performance/latency-bandwidth-bdp.md) | Published in Phase 3 branch | Not yet verified |
 | [Connection limits and capacity](performance/connection-capacity.md) | Published in Phase 3 branch | Not yet verified |
-| [Backend timeout and p99 lab](labs/backend-timeouts-p99-capacity.md) | Published in Phase 3 branch | Not yet verified |
 
 ## Phase 4 — Security and advanced protocols (documentation published, practice pending)
 
@@ -37,7 +35,6 @@
 | [gRPC and Protobuf](backend-protocols/grpc-protobuf.md) | Published in Phase 4 branch | Not yet verified |
 | [QUIC and HTTP/3](backend-protocols/quic-http3.md) | Published in Phase 4 branch | Not yet verified |
 | [WebSockets, SSE and long polling](backend-protocols/realtime-communication.md) | Published in Phase 4 branch | Not yet verified |
-| [Local mTLS lab](labs/mtls-local-service-identity.md) | Published in Phase 4 branch | Not yet verified |
 
 ## My lab record template
 

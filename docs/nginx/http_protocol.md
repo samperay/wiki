@@ -1,3 +1,7 @@
+# HTTP request and response mechanics
+
+[Course map](start.md) · [Related practical lesson](gateway.md)
+
 ## TL;DR
 
 HTTP is the application protocol that lets clients request resources and servers return responses. Nginx speaks HTTP as a web server, reverse proxy, cache, and TLS termination point, so understanding HTTP methods, headers, status codes, conditional requests, and range requests makes Nginx troubleshooting much easier. For an SRE, HTTP knowledge turns vague symptoms like "site is slow" or "API is broken" into observable facts: method, path, status, headers, latency, body size, cache behavior, and upstream response.

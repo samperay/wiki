@@ -1,3 +1,7 @@
+# Nginx architecture and configuration
+
+[Course map](start.md) · [Related practical lesson](first-request.md)
+
 ## TL;DR
 
 Nginx is an event-driven web server, reverse proxy, load balancer, TLS terminator, cache, and traffic control point. Its architecture is built around a master process that manages configuration and worker processes that handle client connections efficiently. For an SRE, Nginx matters because it often sits directly on the request path, so configuration mistakes can cause outages, security exposure, bad caching, failed TLS, or misleading observability.

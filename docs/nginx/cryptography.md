@@ -1,3 +1,7 @@
+# TLS and certificates
+
+[Course map](start.md) · [Related practical lesson](https-lab.md)
+
 ## TL;DR
 
 Cryptography in Nginx usually means TLS: proving server identity with certificates, negotiating encryption, protecting data in transit, and managing certificate lifecycle. Asymmetric cryptography solves identity and key agreement; symmetric cryptography protects bulk data after the handshake. For an SRE, TLS matters because expired certificates, missing intermediates, weak protocols, hostname mismatch, or broken OCSP behavior can take a site down even when the application is healthy.
@@ -176,4 +180,4 @@ See also: [HTTP protocol](http_protocol.md), [Nginx overview](nginx_overview.md)
 
 ## Service-to-service mTLS and certificate rotation
 
-This page remains the reference for Nginx HTTPS and certificate mechanics. For **two-way** service identity, CA trust overlap, expiry monitoring and zero-downtime rotation, follow [mTLS and certificate rotation](../networking/security/mtls-certificate-rotation.md). Validate the concepts using the [disposable localhost mTLS lab](../networking/labs/mtls-local-service-identity.md) before changing any deployed certificates. TLS client authentication does not replace application authorization.
+For two-way service identity and trust overlap, read [mTLS and certificate rotation](../networking/security/mtls-certificate-rotation.md). For server certificate verification, try the [HTTPS lab](https-lab.md).

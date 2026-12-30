@@ -1,3 +1,7 @@
+# Caching and freshness
+
+[Course map](start.md) · [Related practical lesson](operations.md)
+
 ## TL;DR
 
 HTTP caching stores reusable responses closer to the client so future requests can be served faster and with less backend load. Nginx can influence browser caches with response headers and can also act as a shared proxy cache in front of upstream applications. For an SRE, caching matters because it improves latency and availability, but bad cache rules can serve stale content, leak private data, or hide application failures.

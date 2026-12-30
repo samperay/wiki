@@ -1,3 +1,7 @@
+# Access and error logs
+
+[Course map](start.md) · [Related practical lesson](failure.md)
+
 ## TL;DR
 
 Nginx logs are one of the fastest ways to understand production traffic: who called, what path they requested, which status code was returned, how many bytes were sent, how long upstreams took, and what failed. Access logs explain request behavior; error logs explain Nginx and upstream failures. For an SRE, good Nginx logging turns incidents from guesswork into evidence.

@@ -52,15 +52,14 @@ This section explains protocol behavior and diagnosis. Existing technology-speci
 
 Phase 1 is a new synthesis informed by the uploaded Codemia *Networking for Backend Engineers* chapters **DNS Resolution End to End**, **The TCP Connection Lifecycle**, **Diagnosing Connection Failures**, and **Reading a Packet Capture**. The lab commands, examples, diagrams, and wording here are independently authored; do not publish the original course PDFs.
 
-## Phase 2 — Linux, Docker and Kubernetes practical labs
+## Phase 2 — Linux and Docker networking labs
 
 | Existing canonical reference | Practical lab |
 | --- | --- |
 | [Linux interfaces, routing and neighbors](../linux/admin/networking.md) | [Network namespaces, veth and routing](labs/linux-routing-namespaces.md) |
 | [Docker networking](../docker_k8/docker/overview.md) | [Bridge DNS, isolation and published ports](labs/docker-bridge-dns-port-publishing.md) |
-| [Kubernetes networking](../docker_k8/k8/networking.md) | [Pod → Service → CoreDNS → NetworkPolicy](labs/kubernetes-service-dns-networkpolicy.md) |
 
-The labs are **not marked completed** until run and verified. The Kubernetes NetworkPolicy step depends on the local CNI's enforcement capability.
+Record your results in the [practice tracker](learning.md).
 
 ## Phase 3 — Backend performance and reliability
 
@@ -71,7 +70,7 @@ The labs are **not marked completed** until run and verified. The Kubernetes Net
 | [Packet loss and tail latency](performance/packet-loss-tail-latency.md) | Understand retransmission and p99 symptoms |
 | [Latency, bandwidth and BDP](performance/latency-bandwidth-bdp.md) | Calculate data-in-flight and distinguish RTT from throughput |
 | [Connection limits and capacity](performance/connection-capacity.md) | Find the first saturated boundary |
-| [Practical lab: backend timeouts and p99](labs/backend-timeouts-p99-capacity.md) | Build, overload, investigate, fix and validate |
+| [Nginx failure lab](../nginx/failure.md) | Distinguish refusal, delay and a successful retry |
 
 These are protocol and reliability references; [Nginx load balancing](../nginx/load_balancer.md) and [SRE observability](../sre/observability.md) remain the implementation-specific guides.
 
@@ -84,15 +83,15 @@ These are protocol and reliability references; [Nginx load balancing](../nginx/l
 | [gRPC and Protocol Buffers](backend-protocols/grpc-protobuf.md) | HTTP/2 RPC, schemas, streaming, deadlines |
 | [QUIC and HTTP/3](backend-protocols/quic-http3.md) | UDP transport, TLS 1.3, multiplexing and fallback |
 | [WebSockets, SSE and long polling](backend-protocols/realtime-communication.md) | Choosing realtime communication patterns |
-| [Local mTLS identity lab](labs/mtls-local-service-identity.md) | Build, break, investigate and restore certificate verification |
+| [HTTPS lab](../nginx/https-lab.md) | Verify server identity and certificate renewal |
 
 These extend—not replace—the existing [Nginx cryptography](../nginx/cryptography.md), [HTTP protocol](../nginx/http_protocol.md), and [system-design components](../sysdesign/components.md) pages.
 
 ## Roadmap
 
 - **Phase 1 — Foundations & diagnosis:** the four pages above.
-- **Phase 2 — Linux/Docker/Kubernetes networking:** enhanced existing references and added three safe, disposable practical labs.
-- **Phase 3 — Backend performance:** documented connection reuse, timeouts, congestion, loss, latency and capacity with a reproducible saturation lab.
-- **Phase 4 — Security and advanced protocols:** documented mTLS, NAT/proxies, gRPC, QUIC/HTTP3 and realtime patterns with a disposable mTLS lab.
+- **Phase 2 — Networking:** Linux namespaces and Docker bridge exercises.
+- **Phase 3 — Backend performance:** connection reuse, timeouts, congestion, loss, latency and capacity.
+- **Phase 4 — Security and protocols:** mTLS, proxy identity, gRPC, QUIC and realtime communication.
 
 **Documentation is not evidence of practice.** Update [learning.md](learning.md) only after you personally execute and verify a lab.

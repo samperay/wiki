@@ -2,7 +2,7 @@
 
 Kubernetes is a **declarative orchestration system**: you submit a desired state through the API; controllers and node agents continuously reconcile observed state toward it. A cluster comprises a **control plane** and one or more **worker nodes**. A node may be a physical or virtual machine.
 
-For practical revision, see the [Kubernetes networking lab](../../networking/labs/kubernetes-service-dns-networkpolicy.md), [Kubernetes projects](k8projects.md), and [troubleshooting reference](troubleshooting/overview.md).
+For practical revision, see the [Kubernetes networking guide](networking.md), [Kubernetes projects](k8projects.md), and [troubleshooting reference](troubleshooting/overview.md).
 
 ## Architecture at a glance
 

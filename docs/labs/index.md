@@ -12,17 +12,15 @@
 | --- | --- | --- | --- | --- | --- |
 | [Linux namespaces and routing](../networking/labs/linux-routing-namespaces.md) | veth, routes, reachability | Ubuntu VM | Intermediate | 45–75 min | Published; unverified |
 | [Docker bridge DNS and published ports](../networking/labs/docker-bridge-dns-port-publishing.md) | Container DNS, isolation, host binding | Mac Docker Desktop | Intermediate | 35–60 min | Published; unverified |
-| [Kubernetes Service, DNS and NetworkPolicy](../networking/labs/kubernetes-service-dns-networkpolicy.md) | Pod-to-Service path, DNS, policy | Local Kubernetes | Intermediate–advanced | 60–90 min | Published; unverified |
-| [Backend timeouts and p99](../networking/labs/backend-timeouts-p99-capacity.md) | Saturation, tail latency, timeout budgets | Docker Desktop | Advanced | 45–75 min | Published; unverified |
-| [Local mTLS identity](../networking/labs/mtls-local-service-identity.md) | Certificate trust and service identity | Local environment per lab | Advanced | 45–90 min | Published; unverified |
+| [Nginx guided labs](../nginx/start.md) | Reverse proxy, failover, routing and TLS | Ubuntu VM | Beginner to advanced | 2 hours | Published |
 | [Kubernetes projects](../docker_k8/k8/k8projects.md) | Larger Kubernetes builds | Local cluster | Varies | Project-dependent | Reference; not assessed |
 | [AWS project catalog](../cloud/aws/projects/toc.md) | Cloud and CI/CD builds | AWS | Varies | Project-dependent | Reference; not assessed |
 
 ## Pick by today's goal
 
 - **Troubleshoot a network path:** start with [connection failure diagnosis](../networking/troubleshooting/connection-failure-diagnosis.md), then practice the [Docker DNS lab](../networking/labs/docker-bridge-dns-port-publishing.md).
-- **Diagnose slow APIs:** review [keepalive, pooling and timeouts](../networking/performance/keepalive-pooling-timeouts.md), then run the [backend p99 lab](../networking/labs/backend-timeouts-p99-capacity.md).
-- **Go deeper into Kubernetes:** review [Kubernetes architecture](../docker_k8/k8/architecture.md) and attempt the [Service/DNS/NetworkPolicy lab](../networking/labs/kubernetes-service-dns-networkpolicy.md).
+- **Diagnose slow APIs:** review [timeout budgets](../networking/performance/keepalive-pooling-timeouts.md), then [distinguish 502 from 504](../nginx/failure.md).
+- **Explore Kubernetes:** review [architecture](../docker_k8/k8/architecture.md) and choose a [project](../docker_k8/k8/k8projects.md).
 
 ## Progress and evidence
 

@@ -41,9 +41,9 @@ flowchart LR
 
 For a **CA rotation**, distribute new trust **before** switching certificates, then remove old trust only after all peers have migrated. For **leaf renewal under the same CA**, renew before expiration, atomically replace files/secrets and reload/restart consumers that do not hot-reload automatically. Roll back only if the old certificate is still valid and authorized.
 
-## BUILD / BREAK / FIX
+## Server identity practice
 
-Run the [localhost mTLS lab](../labs/mtls-local-service-identity.md): create a disposable CA, server and client certificates; prove authorized access; fail with no client certificate; fail with an untrusted client; restore valid trust. No production certificate stores are modified.
+Use the [Nginx HTTPS lab](../../nginx/https-lab.md) to test server identity and renewal. Mutual TLS adds a separate check in which the server validates a client certificate.
 
 ## INVESTIGATE — Failure checklist
 

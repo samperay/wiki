@@ -24,7 +24,8 @@ This is a **navigation dashboard**, not an automatically calculated completion s
 | --- | --- | --- |
 | Networking & Backend Engineering | [Networking learning path](networking/index.md) | [Networking practice tracker](networking/learning.md) |
 | Practical labs and projects | [Skill-based lab catalog](labs/index.md) | Choose one fault and record actual validation output |
-| Kubernetes | [Architecture reference](docker_k8/k8/architecture.md) | [Service/DNS/NetworkPolicy lab](networking/labs/kubernetes-service-dns-networkpolicy.md) |
+| Kubernetes | [Architecture reference](docker_k8/k8/architecture.md) | [Networking diagnostics](docker_k8/k8/networking.md) |
+| Nginx | [Guided course](nginx/start.md) | [Install and serve your first request](nginx/first-request.md) |
 | Interview preparation | [Technical practice roadmap](career/index.md) | Capture one design decision and explain the evidence behind it. |
 
 ### How the tracks connect

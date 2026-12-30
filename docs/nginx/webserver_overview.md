@@ -1,3 +1,7 @@
+# Web servers and installation
+
+[Course map](start.md) · [Related practical lesson](first-request.md)
+
 ## TL;DR
 
 A web server accepts client HTTP requests, maps each request to content or an upstream application, and returns an HTTP response. Nginx can serve static files directly, proxy dynamic requests, terminate TLS, compress responses, cache content, and balance traffic across backends. For an SRE, webserver fundamentals matter because availability, latency, security, and observability are all shaped at this layer.
@@ -61,16 +65,7 @@ Nginx is more than a webserver. It can also act as:
 
 ## installation
 
-The following example installs Nginx on CentOS 7/8 from EPEL, starts it, enables it at boot, and prints build details. For production systems, prefer a documented package source and track the Nginx version, module set, and security patch process.
-
-```bash
-# Install Nginx from EPEL on CentOS, start it, enable boot startup, and print build details.
-yum install epel-release -y
-yum install nginx -y
-systemctl start nginx
-systemctl enable nginx
-nginx -V
-```
+Use the [Ubuntu installation guide](first-request.md) for a local practice environment. On an existing system, inspect the installed version with `nginx -V` and test the package configuration with `sudo nginx -t`.
 
 After installation, validate that Nginx is listening on the expected port and that logs are being written.
 

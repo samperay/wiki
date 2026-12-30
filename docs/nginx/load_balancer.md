@@ -1,3 +1,7 @@
+# Load balancing and health checks
+
+[Course map](start.md) · [Related practical lesson](balance.md)
+
 ## TL;DR
 
 Nginx can act as an HTTP load balancer by distributing requests across a group of upstream backend servers. Load balancing improves availability, spreads traffic, supports maintenance, and provides a control point for retries, failover, TLS termination, and traffic shaping. For an SRE, load balancer behavior directly affects user-facing reliability because unhealthy backends, bad timeouts, uneven weights, and retry storms can quickly become incidents.
