@@ -9,14 +9,16 @@ repo_name: samperay/wiki
 repo_url: https://github.com/samperay/wiki
 edit_uri: edit/master/docs/
 
+hooks:
+  - hooks/wiki_links.py
+
 nav:
   - Home: index.md
   - Engineering Fundamentals:
       - Linux:
           - Basics: linux/admin/basics.md
           - Storage: linux/admin/storage.md
-          - Bash Scripting: linux/scripting/overview.md
-          - Bash FAQ: linux/scripting/faq.md
+          - Bash Scripting: linux/bashscripting.md
   - Software Engineering:
       - Python:
           - Advanced Concepts: programming/python/concepts.md
@@ -46,11 +48,6 @@ nav:
       - Git:
           - Overview: vcontroller/git/overview.md
           - FAQ: vcontroller/git/faq.md
-      - APIs:
-          - HTTP Protocol: nginx/http_protocol.md
-          - QUIC and HTTP3: networking/backend-protocols/quic-http3.md
-          - gRPC and Protocol Buffers: networking/backend-protocols/grpc-protobuf.md
-          - WebSockets, SSE and Long Polling: networking/backend-protocols/realtime-communication.md
       - Go:
           - Overview: programming/go/overview.md
           - Basics: programming/go/basics.md
@@ -117,6 +114,7 @@ nav:
               - 05 · HTTPS and Renewal: nginx/https-lab.md
               - 06 · Operations and Cleanup: nginx/operations.md
           - Reference:
+              - HTTP Protocol: nginx/http_protocol.md
               - Web Server: nginx/webserver_overview.md
               - Nginx Overview: nginx/nginx_overview.md
               - Reverse Proxy: nginx/reverse_proxy.md
@@ -194,8 +192,6 @@ nav:
           - Interview Questions and Worked Examples: https://samperay.github.io/wiki/career/devops-sre-interviews/#07-linux-and-networking-troubleshooting
           - Networking Study Guide: networking/index.md
           - Linux Network Diagnostics: linux/admin/networking.md
-          - DNS Resolution End to End: networking/fundamentals/dns-resolution.md
-          - TCP Connection Lifecycle: networking/fundamentals/tcp-connection-lifecycle.md
           - Practice Tracker: networking/learning.md
       - DevOps & SRE: career/devops-sre-interviews.md
       - System Design: https://samperay.github.io/wiki/career/Sunil_Amperayani_SRE_v3/#design
@@ -217,7 +213,6 @@ nav:
       - AWS Projects:
           - Project Catalog: cloud/aws/projects/toc.md
           - CI/CD Pipeline Case Study: cloud/aws/projects/cicd.md
-      - Bash Exercises: linux/bashscripting.md
   - Quick Reference:
       - Kubernetes Commands: docker_k8/k8/cmdref.md
       - Technical Interview Cheat Sheet: career/tech-interview-cheatsheet.md
