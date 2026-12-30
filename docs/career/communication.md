@@ -1,5 +1,5 @@
 
-## Comminication template
+## Communication template
 
 1. Problem Statement
 2. System Context / Architecture
@@ -23,42 +23,37 @@
 | Result	| What improved	| Shows impact | 
 | Lessons	| What you learned	| Shows maturity | 
 
-e.g
+### Fictional example: operational workflow automation
 
-Context: "In our operations team we were handling incidents through ServiceNow manually, and most of the tasks were done through multiple systems like Slack, ServiceNow and GitHub."
+Context: “An operations team receives routine requests through several tools.”
 
-Problem: "Creating and managing incidents manually was taking around 3 minutes per incident, and during critical incidents we also had to manually create Slack war rooms and onboard users."
+Problem: “Manual coordination introduces repeated steps and inconsistent tracking.”
 
-Approach: "To reduce the manual operational effort we decided to build an automation platform integrated with Slack so engineers could trigger workflows directly from Slack."
+Approach: “Design an automation service that validates requests and orchestrates approved operations.”
 
-Implementation: "We developed a Slack bot using Python Flask which uses slash commands and modal forms to collect user input.
-The bot integrates with ServiceNow APIs for incident management, GitHub APIs for repository actions, and also automates war-room creation."
+Implementation: “A generic interface sends a request to an API. The API validates permissions, dispatches longer-running tasks asynchronously, and records their status.”
 
-architecture
+Architecture (illustrative only)
 
 ```
-Slack
+User interface
   ↓
-Slackbot (Flask API)
+Workflow API
   ↓
-ServiceNow API
-  ↓
-GitHub API
-  ↓
-Sysdig API
+Durable request store → Worker → External service
 ```
 
-Result: "This automation reduced incident creation time from 3 minutes to about 20 seconds and war-room setup from 5 minutes to about 30 seconds."
+Result: “Measure successful requests, manual steps removed, and median completion time against an agreed baseline.”
 
-Lessons: "One key challenge we faced was handling Slack rate limits and managing concurrent requests. To address this we implemented retry logic and structured background tasks."
+Lessons: “Test timeouts, retries and partially completed operations with synthetic examples.”
 
 **Another way**
 
 `What → Why → How → Trade-offs`
 
-What: "We implemented Kubernetes HPA."
+What: "In a hypothetical service, we propose Kubernetes HPA."
 
-Why : "Because traffic spikes caused pod saturation."
+Why : "To address traffic spikes that could cause pod saturation."
 
 How : "HPA monitors CPU metrics through the metrics server and adjusts replicas dynamically."
 
