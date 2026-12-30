@@ -136,139 +136,359 @@ The lessons group skills into systems, automation, infrastructure, delivery, rel
 
 ## 07 · Linux and networking troubleshooting
 
-These are simulated incidents based on the seven Linux and networking lessons. Use them as mock interviews. For a personal experience question, use a project you actually handled.
+A customer clicks **Export**. The browser connects, the API accepts the request, and a Linux worker writes the report. Ten minutes later the file still hasn't arrived. Where would you look?
 
-**Give yourself 90 seconds per case.** State who is affected, choose a reversible mitigation, then name one observation that would change your diagnosis. Open the solution and compare. Run checks from the affected container, host or client unless indicated otherwise. Outputs are illustrative.
+Start with the last step you can prove succeeded. An HTTP 202 tells you the API accepted the request. You still need evidence that a worker picked up the job, completed it and wrote a readable file.
 
-### 1. A new worker exits immediately
+**Study path**  
+[Processes](#71-processes-and-signals) · [Resources](#72-memory-cpu-and-load) · [Storage](#73-files-and-inodes) · [DNS](#74-dns-resolution) · [TCP](#75-tcp-and-ports) · [TLS](#76-tls-and-certificates) · [HTTP](#77-the-journey-of-a-request)
+
+**Mock interview**  
+[Questions](#practice-questions) · [Worked solutions](#worked-solutions) · [Linux lab](#weekend-drill-on-a-linux-vm)
+
+### 7.1 Processes and signals
+
+A program is a set of instructions on disk. A process is a running instance with a process ID (PID), memory, open files and a parent process (PPID). Several workers can run the same program while handling different jobs.
+
+**How a shell launches a command**
+
+1. **Fork** creates a child with a new PID. Linux can share memory pages until either process writes to them.
+2. **Exec** replaces the child's program with the requested executable. Its PID stays the same.
+3. **Wait** lets the parent collect the child's termination status. Until that happens, an exited child can appear as a zombie.
+
+```bash
+ps -eo pid,ppid,stat,etime,comm
+```
+
+Read the first character of `STAT`. `ETIME` is the age of the process, so a long elapsed time alone cannot tell you how long it has been stuck.
+
+| State | Meaning | What to check |
+| --- | --- | --- |
+| R | Running or ready for CPU | CPU demand and runnable queue |
+| S | Interruptible sleep | Often normal for an idle worker waiting for work |
+| D | Uninterruptible sleep | Kernel wait location and storage or device errors |
+| Z | Exited child awaiting collection | Whether the parent reaps children |
+
+**How shutdown works.** SIGTERM gives a worker a chance to stop taking jobs, finish active work and close files. SIGKILL cannot be caught. A worker killed halfway through an export may leave an incomplete file. Write to a temporary file and publish the completed result atomically on the same filesystem.
+
+A shell commonly reports **127** for a missing command, **137** for SIGKILL and **143** for SIGTERM. Treat these as clues. Check the previous logs, termination reason and deployment timeline before assigning a cause.
+
+### 7.2 Memory, CPU and load
+
+A worker can reserve a large address range while using relatively little physical RAM. **Virtual size** covers mapped address space. **Resident set size (RSS)** covers pages currently in memory, including shared pages. Adding worker RSS values can count the same shared pages several times.
+
+Linux keeps recently accessed file data in the **page cache**. It can reclaim much of that memory when applications need it. In `free -h`, **available** estimates how much memory new work could use without swapping.
+
+```bash
+free -h
+vmstat 1 5
+uptime
+```
+
+In `vmstat`, use the rows after the first for the sampled intervals. Look at runnable tasks (`r`), blocked tasks (`b`), swap traffic (`si`, `so`) and CPU time (`us`, `sy`, `id`, `wa`).
+
+**Why load and CPU can disagree.** Linux load averages summarize runnable and uninterruptible tasks over 1, 5 and 15 minutes. Compare two hosts with four CPUs and a one-minute load of 12.
+
+| Observation over several samples | Likely explanation | Next check |
+| --- | --- | --- |
+| 12 runnable, 0 blocked, 1% idle | Work is queuing for CPU | Find CPU-heavy threads and check quotas |
+| 1 runnable, 11 blocked, 75% idle | Many tasks are waiting in the kernel | Inspect wait locations and I/O errors |
+
+**Container boundary.** A worker limited to 512 MiB can hit its cgroup limit while the node has gigabytes available. In cgroup v2, compare `memory.current` with `memory.max` and check changes in `memory.events`. A low reading after a restart can hide the earlier peak.
+
+### 7.3 Files and inodes
+
+A directory maps a filename to an **inode**. The inode holds metadata and identifies the file's data. When a process opens the file, it gets a **file descriptor**. The process can keep using that descriptor after someone removes the filename.
+
+| Operation | What survives? |
+| --- | --- |
+| Create a hard link | Two names refer to the same inode on one filesystem |
+| Create a symbolic link | A separate link stores a path, possibly across filesystems |
+| Remove the last name while a writer is active | The open file remains accessible through the descriptor until the last reference closes |
+
+**Why disk tools disagree.** `df` asks the filesystem about allocated space. `du` walks reachable directory entries. An open, unlinked log contributes to the first figure while disappearing from the second.
+
+```bash
+findmnt -T /var
+df -h /var
+df -i /var
+sudo du -xsh /var
+sudo lsof +L1
+```
+
+First identify the mount. If /var is part of the root filesystem, scanning /var alone misses other directories on that filesystem. Compare equivalent scopes and account for filesystem metadata. On a busy server, schedule large directory scans carefully.
+
+**Another way to run out of space.** A filesystem with a fixed inode supply can exhaust it through millions of small files. New file creation then fails even with free data blocks. Check inode usage before expanding storage.
+
+### 7.4 DNS resolution
+
+The application needs an address for a hostname. On Linux, system lookup rules may consult local files, a cache or DNS. A recursive DNS resolver with an empty cache typically follows referrals from the root to the top-level domain and then to the authoritative server. Private zones can follow a different internal path.
+
+| Record | Purpose |
+| --- | --- |
+| A / AAAA | IPv4 / IPv6 address |
+| CNAME | Alias pointing to another name |
+| NS | Nameserver responsible for a zone |
+| PTR | Reverse lookup from an address to a name |
+
+Run these from the affected workload. Set `HOST` to the hostname it actually uses.
+
+```bash
+getent ahosts "$HOST"
+dig "$HOST" A +noall +comments +answer
+dig "$HOST" AAAA +noall +comments +answer
+```
+
+`getent` follows the system lookup configuration. `dig` asks a DNS server directly. If they disagree, inspect local overrides and application caching. **NXDOMAIN** means the queried name does not exist in that DNS view. **SERVFAIL** means resolution failed. A timeout means no timely answer arrived.
+
+**Migration timing.** Suppose the old TTL was 24 hours. A resolver that cached the address at 09:55 can retain it until 09:55 tomorrow even if you lower the TTL at 10:00 today. Lower it at least one old TTL before cutover. Check existing connections separately because they can outlive the cached record.
+
+### 7.5 TCP and ports
+
+A server listens on an address and port. A client usually chooses a temporary source port. The two addresses and two ports identify a TCP connection, which allows many clients to use the same server port.
+
+**Opening a connection.** The client sends SYN, the server replies SYN-ACK and the client sends ACK. This establishes a reliable, ordered byte stream. The application may still fail during TLS, authentication or request handling.
+
+| What you observe | What it suggests | First check |
+| --- | --- | --- |
+| Immediate refusal | Reset or active rejection | Listener address, port and reject rules |
+| Connection timeout | Handshake did not finish in time | Route, packet filtering, return path and server load |
+| ESTABLISHED | Handshake completed | Application response and queues |
+| Many TIME_WAIT sockets | Recently closed connections | Connection churn, reuse and actual port errors |
+| Growing CLOSE_WAIT count | Peer closed while the local application still holds sockets | Client cleanup and descriptor usage |
+
+Use `ss -lntp` for listeners and `ss -tan` for connection states. A listener on `127.0.0.1` accepts IPv4 loopback traffic in its own network namespace. A remote caller reaching the pod IP uses a different destination address.
+
+**Why connection reuse matters.** Opening a connection per request adds handshakes and consumes temporary ports. A bounded pool reduces churn. Check for allocation errors before concluding that TIME_WAIT is a problem. UDP sends datagrams without TCP's handshake or built-in delivery guarantees.
+
+### 7.6 TLS and certificates
+
+TLS protects data in transit and lets a client verify the server's identity. In a typical fresh TLS 1.3 connection, the client offers supported parameters and a key share. The server selects parameters, presents its certificate chain and proves possession of the corresponding private key. Both sides derive session keys and verify the handshake.
+
+**Three checks explain most certificate incidents.**
+
+1. **Selection.** Server Name Indication (SNI) tells a shared endpoint which hostname the client wants.
+2. **Trust.** The client builds a chain from the leaf certificate through intermediates to a trusted root. The server normally sends the leaf and intermediates. The client supplies the trust anchor.
+3. **Identity and time.** The requested hostname must match the certificate's subject alternative names, and the certificate must be valid at the client's current time.
+
+```bash
+openssl s_client -connect "$HOST:443" -servername "$HOST" \
+  -verify_hostname "$HOST" -verify_return_error -showcerts </dev/null
+```
+
+Read the presented chain and verification result. If a browser succeeds while a worker fails, compare the endpoint, trusted CA bundle and clock from the worker's environment. A browser may already have an intermediate cached. Keep verification enabled while testing the fix.
+
+### 7.7 The journey of a request
+
+For a fresh HTTPS request over TCP, assume no cached response, redirect or reusable connection. The browser parses the URL, resolves the hostname, opens TCP, negotiates TLS and sends the HTTP request. A load balancer or proxy forwards it to a worker. The worker may query a database, then sends the response back through the proxy.
+
+**Where did the time go?** Curl reports cumulative milestones. Subtract consecutive readings to estimate each interval for this simple request.
+
+| Milestone | Elapsed since start | Time added |
+| --- | ---: | ---: |
+| DNS complete | 12 ms | 12 ms |
+| TCP connected | 42 ms | 30 ms |
+| TLS ready | 82 ms | 40 ms |
+| First response byte | 232 ms | 150 ms |
+| Transfer complete | 240 ms | 8 ms |
+
+The largest interval is **150 ms from TLS completion to the first byte**. It includes request transit, proxy queues, application work and response transit. To isolate database time, correlate a request ID with the application trace and database timings.
+
+**Read the HTTP status in context.** A 502 means a gateway received an invalid upstream response, which can happen after a reset. A 503 indicates temporary unavailability, such as no ready backends. A 504 means a gateway timed out waiting for its upstream. Identify which component produced the response before changing its timeout.
+
+Return to the export. If the API quickly returns 202, the user's remaining wait happens after that HTTP exchange. Follow the job ID through queue age, worker logs and file completion. Measure both API latency and time until the report is usable.
+
+### Practice questions
+
+These nine incidents are simulations. Allow 90 seconds per question. Describe the impact, pick a safe first action and name the observation that would change your mind. Use your own experience when an interviewer asks about a real incident.
+
+#### 1. A new worker exits immediately
 
 A Python API still accepts requests, but queue age climbs after an image change. Every new worker exits with 127. The previous revision is healthy. Would you increase replicas?
 
-??? example "Solution and follow-up"
+[Check answer 1](#answer-1)
 
-    **Protect the queue.** Pause the rollout and retain working consumers. Check queue retention and retries before replaying anything.
-
-    `kubectl logs <pod> -c worker --previous` shows `/bin/sh: celery: not found`. Compare the effective command and environment with the last good image. In an isolated copy of the new image, run `command -v celery` and `python -m pip show celery`. Both fail. The final build stage omitted the worker dependencies.
-
-    Restore the dependency in the runtime stage. Start one worker against a test queue and confirm one job completes once. Watch oldest message age and duplicate processing as traffic returns. Add a final-image startup check to CI.
-
-    **What if the binary exists?** Check PATH, executable permissions and the script interpreter. A missing interpreter can make an existing script appear missing. Exit status alone cannot establish the cause.
-
-### 2. Load is 18 on four CPUs, yet the host is mostly idle
+#### 2. Load is 18 on four CPUs, yet the host is mostly idle
 
 Uploads hang on one node. CPU is 78% idle. A process remains visible after SIGKILL. Should you add CPU or restart the node?
 
-??? example "Solution and follow-up"
+[Check answer 2](#answer-2)
 
-    Sample `vmstat 1 5` and `ps -eo pid,stat,wchan:28,comm`. Subsequent samples show one runnable task and 16 blocked tasks. Many workers are in D state. Kernel logs from `journalctl -k --since "-10 min"` report an unresponsive NFS server matching the upload mount.
-
-    Linux load includes runnable and uninterruptible tasks. A task in an uninterruptible wait may stay there until the kernel wait ends. Repeated signals won't repair the mount.
-
-    Route uploads to healthy capacity only after checking whether it shares the failed storage. Otherwise pause intake. Restore the storage path with the storage team. Confirm blocked tasks clear and a test upload can be read back. Reconcile pending writes before retries.
-
-    **When would CPU be plausible?** Sustained runnable queues above effective CPU capacity, busy cores and few blocked tasks. Check container CPU throttling too.
-
-### 3. The node has 9 GiB available, but a container keeps dying
+#### 3. The node has 9 GiB available, but a container keeps dying
 
 A batch job exits with 137 every time it processes a large export. The dashboard shows very little free RAM. How do you distinguish an OOM kill from a forced shutdown?
 
-??? example "Solution and follow-up"
+[Check answer 3](#answer-3)
 
-    Check `kubectl describe pod <pod>` for the last termination reason and events. Here it reports OOMKilled. In the relevant cgroup v2 scope, inspect `memory.max`, `memory.current` and `memory.events`. The limit is 512 MiB and the oom_kill count rises during a controlled reproduction. Correlate with kernel logs and pre-kill memory metrics because a replaced cgroup can reset counters.
-
-    Exit 137 is consistent with SIGKILL. Host MemAvailable includes reclaimable memory and says little about the container limit. The worker loads the entire export into memory.
-
-    Reduce batch size, then stream rows with bounded concurrency. Replay the largest expected export in staging and compare peak memory, completion time and output row count. Adjust limits only after checking node capacity.
-
-    **Interview follow-up.** If termination follows the shutdown grace period and there is no OOM evidence, inspect signal handling and shutdown duration.
-
-### 4. A deleted log still consumes 30 GiB
+#### 4. A deleted log still consumes 30 GiB
 
 Writes fail on /var. An operator removes a rotated log. Disk usage barely changes. What would you check before deleting anything else?
 
-??? example "Solution and follow-up"
+[Check answer 4](#answer-4)
 
-    Compare `df -h /var`, `df -i /var` and `sudo du -xsh /var` on the same filesystem. The filesystem is full, inode use is 21%, and visible files account for much less space. `sudo lsof +L1` shows a writer holding a deleted 30 GiB file on that device.
-
-    Removing the last name leaves blocks allocated while the file is open. Use the application's documented log reopen operation or drain and restart one replica at a time. Confirm the descriptor disappears, free space returns and new logs reach the collector. Test rotation under load.
-
-    **Change one clue.** If blocks are 55% used and inodes are 100% used, investigate small-file accumulation with GNU `du --inodes -x --max-depth=1 /var`. Apply retention to confirmed disposable files and verify file creation succeeds.
-
-### 5. Only some workers reach the old private database
+#### 5. Only some workers reach the old private database
 
 A private endpoint changed at noon. New workers connect. Older workers still write to the previous endpoint. Would you flush DNS everywhere?
 
-??? example "Solution and follow-up"
+[Check answer 5](#answer-5)
 
-    **Protect data first.** Pause affected writes if both databases accept them. Preserve the write history for reconciliation.
-
-    Compare `getent ahostsv4 "$DB_HOST"` with `dig "$DB_HOST" A +noall +answer` in each worker environment. Check active peers with `ss -ntp`. Both lookups now return the new address, but long-lived sessions still point to the old one. A fresh connection from that same worker reaches the new target.
-
-    DNS expiry does not move established TCP sessions. Drain transactions and recycle pools gradually. Verify database identity using a known environment marker, reconcile writes and check that old sessions disappear before resuming.
-
-    **What if DNS itself differs?** Compare configured resolvers, private zone association and remaining TTL. For planned changes lower the TTL at least one previous TTL in advance and plan connection retirement separately.
-
-### 6. Local health passes but the service refuses connections
+#### 6. Local health passes but the service refuses connections
 
 A web container answers on localhost:8080. A peer gets an immediate refusal on the pod IP. Where would you look first?
 
-??? example "Solution and follow-up"
+[Check answer 6](#answer-6)
 
-    Run `ss -lntp` in the web container. It shows `127.0.0.1:8080`. Compare a local request to loopback with one to the pod IP. Only loopback works. A refusal can also come from an active reject, so confirm the listener before changing network rules.
-
-    Bind the application to the intended pod interface, commonly `0.0.0.0:8080` for IPv4 inside a pod. Keep access restricted to intended callers. Align the Service targetPort and probe port. Roll out one replica and verify readiness, EndpointSlice membership and a request through the Service.
-
-    **What if it times out?** Check the destination address, routes, policies and return path. A timeout alone cannot identify which hop dropped traffic.
-
-### 7. Python fails TLS verification after certificate renewal
+#### 7. Python fails TLS verification after certificate renewal
 
 A browser works. A fresh Python container reports “unable to get local issuer certificate.” How do you distinguish a chain problem from a client trust problem?
 
-??? example "Solution and follow-up"
+[Check answer 7](#answer-7)
 
-    From the affected environment, inspect the chain with the same CA bundle the application uses.
-
-    ```bash
-    openssl s_client -connect "$HOST:443" -servername "$HOST" \
-      -verify_hostname "$HOST" -verify_return_error \
-      -CAfile "$CA_BUNDLE" -showcerts </dev/null
-    ```
-
-    The server presents only the leaf, issued by an intermediate. A staging listener serving the leaf plus the intermediate passes with the unchanged client bundle. Deploy that chain on each TLS terminator. Retest from a clean Python process with verification enabled.
-
-    **What if the full chain is present?** Check the trusted root, hostname, clock and whether the application uses a different CA bundle. SNI selects a virtual host. Hostname verification checks the identity it returned.
-
-### 8. The API takes 1.4 seconds and the database looks idle
+#### 8. The API takes 1.4 seconds and the database looks idle
 
 A fresh HTTPS request reports cumulative times of 0.010 s for DNS, 0.040 s for TCP, 0.090 s for TLS, 1.390 s for first byte and 1.400 s total. Which team should investigate?
 
-??? example "Solution and follow-up"
+[Check answer 8](#answer-8)
 
-    Reproduce from an affected client using a small read-only endpoint.
-
-    ```bash
-    curl -sS -o /dev/null -w 'dns=%{time_namelookup} tcp=%{time_connect} tls=%{time_appconnect} first=%{time_starttransfer} total=%{time_total}\n' "$URL"
-    ```
-
-    The interval after TLS until first byte is **1.300 s**. Download takes **10 ms**. The 1.300 s includes network and upstream time. Adding cumulative timers would double-count latency.
-
-    Correlate a request ID across proxy and application traces. Here pool checkout takes 1.21 s and SQL takes 18 ms. A recent code change holds database connections during an external API call. Roll back that change, then shorten the transaction and release connections before remote work where semantics permit.
-
-    **Why avoid immediately enlarging the pool?** Each replica consumes database capacity. Check the aggregate connection budget. Verify checkout wait, p95 latency and errors under comparable concurrency.
-
-### 9. Each deployment causes five seconds of 502s
+#### 9. Each deployment causes five seconds of 502s
 
 Steady-state checks pass. The proxy logs upstream resets during rollout. How would you separate startup failures from shutdown failures?
 
-??? example "Solution and follow-up"
+[Check answer 9](#answer-9)
 
-    Match upstream IPs and timestamps to pod readiness, termination events and application logs. Here requests fail on **old** pods just after SIGTERM. New pods serve successfully. The server exits while requests are still running.
+### Worked solutions
 
-    Pause the rollout. Keep sufficient ready capacity, coordinate endpoint withdrawal with proxy propagation, and allow active requests to finish within the termination grace period. Measure the required drain time. If failures instead hit new pods, verify readiness reflects actual startup completion.
+Commands assume Linux and the relevant workload context. Replace placeholders such as `<pod>` with actual values. Set the shell variables to the affected endpoint and client configuration.
 
-    Repeat a rolling deployment under representative traffic, including slow requests. Check for resets, lost operations and duplicate submissions. Retry writes only with appropriate idempotency guarantees.
+#### Answer 1
 
-    **How I would say it:** “I’d identify which revision handled the failed requests. If they all hit terminating pods, I’d compare the last routed request with the worker exit time. Then I’d prove the fix by rolling again under load.”
+**A new worker exits immediately**
+
+**Protect the queue.** Pause the rollout and retain working consumers. Check queue retention and retries before replaying anything.
+
+`kubectl logs <pod> -c worker --previous` shows `/bin/sh: celery: not found`. Compare the effective command and environment with the last good image. In an isolated copy of the new image, run `command -v celery` and `python -m pip show celery`. Both fail. The final build stage omitted the worker dependencies.
+
+Restore the dependency in the runtime stage. Start one worker against a test queue and confirm one job completes once. Watch oldest message age and duplicate processing as traffic returns. Add a final-image startup check to CI.
+
+**What if the binary exists?** Check PATH, executable permissions and the script interpreter. A missing interpreter can make an existing script appear missing. Exit status alone cannot establish the cause.
+
+[Back to questions](#practice-questions)
+
+#### Answer 2
+
+**Load is 18 on four CPUs, yet the host is mostly idle**
+
+Sample `vmstat 1 5` and `ps -eo pid,stat,wchan:28,comm`. Subsequent samples show one runnable task and 16 blocked tasks. Many workers are in D state. Kernel logs from `journalctl -k --since "-10 min"` report an unresponsive NFS server matching the upload mount.
+
+Linux load includes runnable and uninterruptible tasks. A task in an uninterruptible wait may stay there until the kernel wait ends. Repeated signals won't repair the mount.
+
+Route uploads to healthy capacity only after checking whether it shares the failed storage. Otherwise pause intake. Restore the storage path with the storage team. Confirm blocked tasks clear and a test upload can be read back. Reconcile pending writes before retries.
+
+**When would CPU be plausible?** Sustained runnable queues above effective CPU capacity, busy cores and few blocked tasks. Check container CPU throttling too.
+
+[Back to questions](#practice-questions)
+
+#### Answer 3
+
+**The node has 9 GiB available, but a container keeps dying**
+
+Check `kubectl describe pod <pod>` for the last termination reason and events. Here it reports OOMKilled. In the relevant cgroup v2 scope, inspect `memory.max`, `memory.current` and `memory.events`. The limit is 512 MiB and the oom_kill count rises during a controlled reproduction. Correlate with kernel logs and pre-kill memory metrics because a replaced cgroup can reset counters.
+
+Exit 137 is consistent with SIGKILL. Host MemAvailable includes reclaimable memory and says little about the container limit. The worker loads the entire export into memory.
+
+Reduce batch size, then stream rows with bounded concurrency. Replay the largest expected export in staging and compare peak memory, completion time and output row count. Adjust limits only after checking node capacity.
+
+**Interview follow-up.** If termination follows the shutdown grace period and there is no OOM evidence, inspect signal handling and shutdown duration.
+
+[Back to questions](#practice-questions)
+
+#### Answer 4
+
+**A deleted log still consumes 30 GiB**
+
+Compare `df -h /var`, `df -i /var` and `sudo du -xsh /var` on the same filesystem. The filesystem is full, inode use is 21%, and visible files account for much less space. `sudo lsof +L1` shows a writer holding a deleted 30 GiB file on that device.
+
+Removing the last name leaves blocks allocated while the file is open. Use the application's documented log reopen operation or drain and restart one replica at a time. Confirm the descriptor disappears, free space returns and new logs reach the collector. Test rotation under load.
+
+**Change one clue.** If blocks are 55% used and inodes are 100% used, investigate small-file accumulation with GNU `du --inodes -x --max-depth=1 /var`. Apply retention to confirmed disposable files and verify file creation succeeds.
+
+[Back to questions](#practice-questions)
+
+#### Answer 5
+
+**Only some workers reach the old private database**
+
+**Protect data first.** Pause affected writes if both databases accept them. Preserve the write history for reconciliation.
+
+Compare `getent ahostsv4 "$DB_HOST"` with `dig "$DB_HOST" A +noall +answer` in each worker environment. Check active peers with `ss -ntp`. Both lookups now return the new address, but long-lived sessions still point to the old one. A fresh connection from that same worker reaches the new target.
+
+DNS expiry does not move established TCP sessions. Drain transactions and recycle pools gradually. Verify database identity using a known environment marker, reconcile writes and check that old sessions disappear before resuming.
+
+**What if DNS itself differs?** Compare configured resolvers, private zone association and remaining TTL. For planned changes lower the TTL at least one previous TTL in advance and plan connection retirement separately.
+
+[Back to questions](#practice-questions)
+
+#### Answer 6
+
+**Local health passes but the service refuses connections**
+
+Run `ss -lntp` in the web container. It shows `127.0.0.1:8080`. Compare a local request to loopback with one to the pod IP. Only loopback works. A refusal can also come from an active reject, so confirm the listener before changing network rules.
+
+Bind the application to the intended pod interface, commonly `0.0.0.0:8080` for IPv4 inside a pod. Keep access restricted to intended callers. Align the Service targetPort and probe port. Roll out one replica and verify readiness, EndpointSlice membership and a request through the Service.
+
+**What if it times out?** Check the destination address, routes, policies and return path. A timeout alone cannot identify which hop dropped traffic.
+
+[Back to questions](#practice-questions)
+
+#### Answer 7
+
+**Python fails TLS verification after certificate renewal**
+
+From the affected environment, inspect the chain with the same CA bundle the application uses.
+
+```bash
+openssl s_client -connect "$HOST:443" -servername "$HOST" \
+  -verify_hostname "$HOST" -verify_return_error \
+  -CAfile "$CA_BUNDLE" -showcerts </dev/null
+```
+
+The server presents only the leaf, issued by an intermediate. A staging listener serving the leaf plus the intermediate passes with the unchanged client bundle. Deploy that chain on each TLS terminator. Retest from a clean Python process with verification enabled.
+
+**What if the full chain is present?** Check the trusted root, hostname, clock and whether the application uses a different CA bundle. SNI selects a virtual host. Hostname verification checks the identity it returned.
+
+[Back to questions](#practice-questions)
+
+#### Answer 8
+
+**The API takes 1.4 seconds and the database looks idle**
+
+Reproduce from an affected client using a small read-only endpoint.
+
+```bash
+curl -sS -o /dev/null -w 'dns=%{time_namelookup} tcp=%{time_connect} tls=%{time_appconnect} first=%{time_starttransfer} total=%{time_total}\n' "$URL"
+```
+
+The interval after TLS until first byte is **1.300 s**. Download takes **10 ms**. The 1.300 s includes network and upstream time. Adding cumulative timers would double-count latency.
+
+Correlate a request ID across proxy and application traces. Here pool checkout takes 1.21 s and SQL takes 18 ms. A recent code change holds database connections during an external API call. Roll back that change, then shorten the transaction and release connections before remote work where semantics permit.
+
+**Why avoid immediately enlarging the pool?** Each replica consumes database capacity. Check the aggregate connection budget. Verify checkout wait, p95 latency and errors under comparable concurrency.
+
+[Back to questions](#practice-questions)
+
+#### Answer 9
+
+**Each deployment causes five seconds of 502s**
+
+Match upstream IPs and timestamps to pod readiness, termination events and application logs. Here requests fail on **old** pods just after SIGTERM. New pods serve successfully. The server exits while requests are still running.
+
+Pause the rollout. Keep sufficient ready capacity, coordinate endpoint withdrawal with proxy propagation, and allow active requests to finish within the termination grace period. Measure the required drain time. If failures instead hit new pods, verify readiness reflects actual startup completion.
+
+Repeat a rolling deployment under representative traffic, including slow requests. Check for resets, lost operations and duplicate submissions. Retry writes only with appropriate idempotency guarantees.
+
+**How I would say it:** “I’d identify which revision handled the failed requests. If they all hit terminating pods, I’d compare the last routed request with the worker exit time. Then I’d prove the fix by rolling again under load.”
+
+[Back to questions](#practice-questions)
 
 ### Weekend drill on a Linux VM
 
@@ -278,7 +498,15 @@ Use an empty temporary directory. In terminal A, run the following commands.
 lab=$(mktemp -d) && python3 -m http.server 18080 --bind 127.0.0.1 --directory "$lab"
 ```
 
-In terminal B, run `ss -lnt 'sport = :18080'` and `curl --noproxy '*' -i http://127.0.0.1:18080/`. Record the listener and status. Repeat with the VM's own non-loopback IPv4 address from `ip -br -4 addr`. Predict the outcome first.
+In terminal B, inspect the listening socket and test loopback.
+
+```bash
+ss -lnt 'sport = :18080'
+curl --noproxy '*' -i http://127.0.0.1:18080/
+ip -br -4 addr
+```
+
+Record the listener and status. Repeat with the VM's own non-loopback IPv4 address from `ip -br -4 addr`. Predict the outcome first.
 
 **Expected result.** Loopback returns 200. The other address normally refuses because the socket only listens on loopback. If it times out, investigate local filtering. Stop the server with Ctrl+C and repeat the loopback test. Explain how the missing listener differs from a listener bound to the wrong address. Remove the empty directory with `rmdir "$lab"` in terminal A.
 
@@ -295,6 +523,6 @@ DesignGurus, *Grokking DevOps and SRE Interviews*, first four uploaded lessons, 
 | How a Code Change Reaches Production | Promotion gates and rollback |
 | How DevOps and SRE Interview Loops Test the Job | Round-specific practice |
 
-The next seven lessons covered processes, resource usage, filesystems, DNS, TCP, TLS and the HTTP request path. Section 07 applies them to simulated incidents.
+The next seven lessons covered processes, resource usage, filesystems, DNS, TCP, TLS and the HTTP request path. Section 07 explains each topic and applies it to simulated incidents.
 
 **Next reading** — A Method for Troubleshooting.
