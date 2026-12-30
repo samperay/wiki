@@ -7,10 +7,18 @@ site_description: >
 site_author: Sunil Amperayani
 repo_name: samperay/wiki
 repo_url: https://github.com/samperay/wiki
-edit_uri: edit/main/docs/
+edit_uri: edit/master/docs/
 
 nav:
   - Start Here: index.md
+
+  - Career & Professional Growth:
+    - Overview & Roadmap: career/index.md
+    - Career Transition Reflection (2026): career/career_transition_reflection_2026.md
+    - Communication & Technical Storytelling: career/communication.md
+    - Senior SRE Interview Workbook (105 Questions): career/Sunil_Amperayani_SRE_v3.md
+    - Technical Interview Cheat Sheet: career/tech-interview-cheatsheet.md
+    - DevOps and SRE Interview Notebook: career/devops-sre-interviews.md
 
   - Learning Paths:
     - Networking & Backend Engineering:
@@ -223,14 +231,7 @@ nav:
       - MCP:
         - Overview: ai_concepts/mcp/Overview.md
 
-  - Career & About:
-    - Career & Professional Growth:
-      - Overview & Roadmap: career/index.md
-      - Career Transition Reflection (2026): career/career_transition_reflection_2026.md
-      - Communication & Technical Storytelling: career/communication.md
-      - Technical Interview Cheat Sheet: career/tech-interview-cheatsheet.md
-      - DevOps and SRE Interview Notebook: career/devops-sre-interviews.md
-    - About: about.md
+  - About: about.md
 
 theme:
   name: material
