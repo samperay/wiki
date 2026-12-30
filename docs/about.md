@@ -4,8 +4,8 @@ This notebook covers Linux, networking, software engineering, cloud infrastructu
 
 ## Ways to use the wiki
 
-- [Choose a hands-on lab](labs/index.md) and record the expected outcome before starting.
-- [Trace a connection failure](networking/troubleshooting/connection-failure-diagnosis.md) from the client to the service.
-- [Practice technical interviews](career/index.md) with worked scenarios and follow-up questions.
+- [Choose a hands-on lab](hands-on-labs/index.md) and record the expected outcome before starting.
+- [Trace a connection failure](sre/troubleshooting/networking/connection-failure-diagnosis.md) from the client to the service.
+- [Practice technical interviews](interview-preparation/index.md) with worked scenarios and follow-up questions.
 
 [Browse the learning dashboard](index.md)

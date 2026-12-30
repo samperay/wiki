@@ -8,13 +8,13 @@ Design a system, run it locally, introduce a failure, investigate it and record 
 
 | My goal today | Start here |
 | --- | --- |
-| Prepare for an engineering interview | [Technical interview resources](career/index.md) |
-| Pick an exercise or a project to build | [Labs & Projects](labs/index.md) |
-| Troubleshoot DNS, TCP and backend connectivity | [Networking & Backend Engineering](networking/index.md) |
-| Refresh Kubernetes architecture | [Kubernetes Architecture](docker_k8/k8/architecture.md) |
+| Prepare for an engineering interview | [Technical interview resources](interview-preparation/index.md) |
+| Pick an exercise or a project to build | [Labs & Projects](hands-on-labs/index.md) |
+| Troubleshoot DNS, TCP and backend connectivity | [Networking & Backend Engineering](engineering-fundamentals/networking/index.md) |
+| Refresh Kubernetes architecture | [Kubernetes Architecture](devops-platform/kubernetes/architecture.md) |
 | Strengthen production reliability knowledge | [SRE Overview](sre/overview.md) |
-| Explore practical automation and pipelines | [CI/CD Overview](cicd/overview.md) |
-| Practice explaining engineering work | [Technical Communication](career/communication.md) |
+| Explore practical automation and pipelines | [CI/CD Overview](devops-platform/cicd/overview.md) |
+| Practice explaining engineering work | [Technical Communication](interview-preparation/communication.md) |
 
 ## Learning dashboard
 
@@ -22,11 +22,11 @@ This is a **navigation dashboard**, not an automatically calculated completion s
 
 | Track | Start / browse | Progress and next action |
 | --- | --- | --- |
-| Networking & Backend Engineering | [Networking learning path](networking/index.md) | [Networking practice tracker](networking/learning.md) |
-| Practical labs and projects | [Skill-based lab catalog](labs/index.md) | Choose one fault and record actual validation output |
-| Kubernetes | [Architecture reference](docker_k8/k8/architecture.md) | [Networking diagnostics](docker_k8/k8/networking.md) |
-| Nginx | [Guided course](nginx/start.md) | [Install and serve your first request](nginx/first-request.md) |
-| Interview preparation | [Technical practice roadmap](career/index.md) | Capture one design decision and explain the evidence behind it. |
+| Networking & Backend Engineering | [Networking learning path](engineering-fundamentals/networking/index.md) | [Networking practice tracker](engineering-fundamentals/networking/learning.md) |
+| Practical labs and projects | [Skill-based lab catalog](hands-on-labs/index.md) | Choose one fault and record actual validation output |
+| Kubernetes | [Architecture reference](devops-platform/kubernetes/architecture.md) | [Networking diagnostics](devops-platform/kubernetes/networking.md) |
+| Nginx | [Guided course](devops-platform/nginx/start.md) | [Install and serve your first request](devops-platform/nginx/first-request.md) |
+| Interview preparation | [Technical practice roadmap](interview-preparation/index.md) | Capture one design decision and explain the evidence behind it. |
 
 ### How the tracks connect
 
@@ -61,7 +61,7 @@ Browse the navigation for Python, Linux, Docker, Kubernetes, Nginx, cloud, CI/CD
 
 ## Beyond the technical work
 
-Use the [technical practice roadmap](career/index.md) to turn a lab into a short explanation of the failure, the decision and the outcome.
+Use the [technical practice roadmap](interview-preparation/index.md) to turn a lab into a short explanation of the failure, the decision and the outcome.
 
 ---
 

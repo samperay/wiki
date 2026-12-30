@@ -3,32 +3,12 @@ from collections import Counter
 from html import escape
 from pathlib import Path
 import posixpath
-import re
+import json
 from urllib.parse import urlsplit
 
 from mkdocs.exceptions import PluginError
 
-BASH = "linux/bashscripting.md"
-INTERVIEW = "career/devops-sre-interviews.md"
-# Virtual old paths -> existing documents, sections or maintained references.
-REDIRECTS = {
-    "linux/scripting/overview.md": BASH,
-    "linux/scripting/faq.md": BASH + "#interview-questions_1",
-    "linux/scripting/hackerrank.md": BASH + "#hackerrank",
-    "networking/fundamentals/dns-resolution.md": INTERVIEW + "#74-dns-resolution",
-    "networking/fundamentals/tcp-connection-lifecycle.md": INTERVIEW + "#75-tcp-and-ports",
-    "networking/backend-protocols/quic-http3.md": "sysdesign/components.md#http3-2020",
-    "networking/backend-protocols/grpc-protobuf.md": "https://grpc.io/docs/what-is-grpc/introduction/",
-    "networking/backend-protocols/realtime-communication.md": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
-}
-# These relative links originated in three documents merged into one.
-BASH_LINKS = {
-    "overview.md": "#bash-overview",
-    "faq.md": "#interview-questions_1",
-    "hackerrank.md": "#hackerrank",
-    "../admin/basics.md": "admin/basics.md",
-    "../admin/troubleshooting.md": "admin/troubleshooting.md",
-}
+REDIRECTS = json.loads(Path(__file__).with_name("redirects.json").read_text(encoding="utf-8"))
 
 
 def on_nav(nav, *, config, files):
@@ -49,43 +29,34 @@ def on_nav(nav, *, config, files):
     if missing or duplicates or invalid:
         raise PluginError(f"Check mkdocs.yml nav. Unlisted: {missing}, repeated: {duplicates}, missing: {invalid}")
     for old, target in REDIRECTS.items():
-        if old in pages or (not urlsplit(target).netloc and urlsplit(target).path not in pages):
+        if route(old) in {route(p) for p in pages} or (not urlsplit(target).netloc and urlsplit(target).path not in pages):
             raise PluginError(f"Review legacy route {old} -> {target}")
     return nav
 
 
-def on_page_markdown(markdown, *, page, **kwargs):
-    """Rewrite only known link destinations in the in-memory build."""
-    source = page.file.src_uri
-    folder = posixpath.dirname(source)
-
-    def resolve(match):
-        url = match.group(1)
-        if source == BASH and url in BASH_LINKS:
-            return BASH_LINKS[url]
-        target = REDIRECTS.get(posixpath.normpath(posixpath.join(folder, url)))
-        if not target:
-            return url
-        if urlsplit(target).netloc:
-            return target
-        return posixpath.relpath(target, folder)
-
-    return re.sub(r"(?<=\]\()([^()\s]+\.md)(?=\))", resolve, markdown)
+def route(source):
+    path = source.removesuffix(".md")
+    return posixpath.dirname(path) if posixpath.basename(path) == "index" else path
 
 
 def on_post_build(*, config):
-    """Serve permanent bookmarks as small HTML redirects, outside the search index."""
+    """Keep old page URLs and fragment bookmarks out of the search index."""
     for old, target in REDIRECTS.items():
-        folder = old.removesuffix(".md")
+        folder = route(old)
         dest = Path(config.site_dir, folder, "index.html")
+        script = ""
         if not urlsplit(target).netloc:
             path, sep, anchor = target.partition("#")
-            target = posixpath.relpath(path.removesuffix(".md"), folder) + "/" + sep + anchor
+            target = posixpath.relpath(route(path), folder) + "/" + sep + anchor
+            # Preserve query strings and hashes only on same-site redirects.
+            script = ('<script>const u=new URL(' + json.dumps(target) +
+                      ',location.href);u.search=location.search;'
+                      'if(!u.hash)u.hash=location.hash;location.replace(u.href)</script>')
         url = escape(target, quote=True)
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(
             '<!doctype html><html lang="en"><meta charset="utf-8">'
-            '<meta name="robots" content="noindex">'
+            '<meta name="robots" content="noindex">' + script +
             f'<meta http-equiv="refresh" content="0;url={url}">'
             f'<title>Page moved</title><a href="{url}">Continue to the reference</a></html>',
             encoding="utf-8",

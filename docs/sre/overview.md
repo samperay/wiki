@@ -8,7 +8,7 @@ Site Reliability Engineering (SRE) is Google's answer to the age-old tension bet
 
 SRE is considered a specific implementation of DevOps principles, focusing on reliability engineering and providing concrete practices.
 
-![sre_intro](./images/sre_intro.png)
+![sre_intro](images/sre_intro.png)
 
 SRE sits at the intersection of traditional IT operations and software engineering. Where a classic ops team might manage infrastructure through runbooks and manual procedures, an SRE team treats the operational problem as a software problem — writing automation, building self-healing systems, and instrumenting everything to make failures visible before users notice them.
 
@@ -20,11 +20,11 @@ SRE embraces risk rather than trying to eliminate it entirely. A system with 100
 
 Automation is the SRE's primary tool for building resilient systems. Every manual, repetitive operational task — restarting a service, rotating a certificate, scaling a fleet — is a candidate for automation. The goal is to reduce toil (work that is manual, repetitive, automatable, and without enduring value) so the team can spend time on engineering that improves the system permanently.
 
-![sre_key_principles](./images/sre_key_principles.png)
+![sre_key_principles](images/sre_key_principles.png)
 
-![sre_gold_std](./images/sre_gold_std.png)
+![sre_gold_std](images/sre_gold_std.png)
 
-![sre_budget](./images/sre_budget.png)
+![sre_budget](images/sre_budget.png)
 
 ### The Five Questions Every SRE Must Answer
 
@@ -40,9 +40,9 @@ Before taking on any service, an SRE should be able to answer these five questio
 
 **What actions do I need to take, and what context do I need to respond effectively?** This is about reducing mean time to detect (MTTD) and mean time to recover (MTTR). The SRE should be able to correlate a spike in error rate with a recent deployment, a saturated database connection pool, or a misconfigured load balancer — all from a single dashboard — without having to SSH into boxes and grep through logs.
 
-![sli_slo_sla](./images/sli_slo_sla.png)
+![sli_slo_sla](images/sli_slo_sla.png)
 
-![sli_slo_sla_best_preactices](./images/sli_slo_sla_best_preactices.png)
+![sli_slo_sla_best_preactices](images/sli_slo_sla_best_preactices.png)
 
 ### SLIs, SLOs, and SLAs — A Quick Reference
 
@@ -67,21 +67,21 @@ Error budget remaining       = (43.2 - minutes_already_down)
 # only 13.2 minutes left before you should freeze releases.
 ```
 
-![monitoring_golden_principles](./images/monitoring_golden_principles.png)
+![monitoring_golden_principles](images/monitoring_golden_principles.png)
 
-![simplicity](./images/simplicity.png)
+![simplicity](images/simplicity.png)
 
 ---
 
 ## DevOps vs. SRE — Understanding the Relationship
 
-![devops_sre](./images/devops_sre.png)
+![devops_sre](images/devops_sre.png)
 
-![devops_principle](./images/devops_principle.png)
+![devops_principle](images/devops_principle.png)
 
-![sre_principles](./images/sre_principles.png)
+![sre_principles](images/sre_principles.png)
 
-![devops_sre_shared_principles](./images/devops_sre_shared_principles.png)
+![devops_sre_shared_principles](images/devops_sre_shared_principles.png)
 
 These two terms are often used interchangeably, but they operate at different levels of abstraction.
 
@@ -117,33 +117,33 @@ graph LR
 
 Not every organisation runs SRE the same way. Google itself experimented with multiple models before settling on what works at its scale. Understanding the trade-offs helps you advocate for the right structure at your company.
 
-![embedded](./images/embedded.png)
+![embedded](images/embedded.png)
 
 **Embedded model:** SREs are embedded directly within product engineering teams. They sit in team standups, attend sprint planning, and have deep context on the service they support. The trade-off is that embedded SREs can become de facto ops engineers for that team, gradually losing the cross-cutting engineering perspective that makes SRE valuable. This model works best at early-stage companies or for particularly complex, high-stakes services.
 
-![centralized](./images/centralized.png)
+![centralized](images/centralized.png)
 
 **Centralized model:** A single SRE team supports multiple product teams, often through a formal engagement model (Service Level Agreements between the SRE team and the product teams). This promotes consistency in standards and tooling across the organisation but can create distance between SREs and the services they support. Knowledge transfer requires more deliberate effort. This is the classic Google SRE model.
 
-![consulting](./images/consulting.png)
+![consulting](images/consulting.png)
 
 **Consulting model:** SREs act as an internal consulting service — they help product teams build reliable systems but do not own on-call rotations or production operations directly. This is sometimes called a "reliability enablement" model. It scales well but requires strong documentation and self-service tooling, because SREs won't be available for every production question.
 
-![hybrid](./images/hybrid.png)
+![hybrid](images/hybrid.png)
 
 **Hybrid model:** Combines elements of the above — typically a centralized SRE team that provides platform and tooling, with embedded SREs for the highest-criticality services. Most large enterprises land here after iterating through the other models.
 
-![models_comp_use](./images/models_comp_use.png)
+![models_comp_use](images/models_comp_use.png)
 
-![sre_roles](./images/sre_roles.png)
+![sre_roles](images/sre_roles.png)
 
-![sre_roles_1](./images/sre_roles_1.png)
+![sre_roles_1](images/sre_roles_1.png)
 
 ---
 
 ## Manage Complexity, Risk, and Toil
 
-See also: [Manage Complexity](./manage_complexity.md)
+See also: [Manage Complexity](reliability-engineering/manage_complexity.md)
 
 One of the most underappreciated aspects of SRE is active complexity management. Every new feature, every new service, every new dependency adds complexity to the system — and complexity is the enemy of reliability. SREs push back against unnecessary complexity through design reviews, by championing service mesh abstractions, and by advocating for reducing the number of moving parts wherever possible.
 
@@ -153,7 +153,7 @@ Toil is the SRE-specific term for operational work that is manual, repetitive, a
 
 ## Incident Management
 
-See also: [Incident Management](./incident_management.md)
+See also: [Incident Management](incident-management/index.md)
 
 Incident management is the structured process for detecting, responding to, and learning from service disruptions. A well-run incident response includes a clear severity framework (SEV1–SEV4 or P0–P3), defined roles (Incident Commander, Communications Lead, Subject Matter Expert), and a blameless post-mortem process that focuses on systemic causes rather than individual mistakes.
 
@@ -161,7 +161,7 @@ Incident management is the structured process for detecting, responding to, and 
 
 ## Release Engineering
 
-See also: [Release Engineering](./release_engineering.md)
+See also: [Release Engineering](reliability-engineering/release_engineering.md)
 
 Release engineering is the discipline of ensuring that software can be built, tested, and deployed reliably and repeatably. From an SRE perspective, a deployment is one of the highest-risk moments in a service's lifecycle — most incidents are caused by changes. SREs advocate for progressive delivery patterns (canary releases, blue/green deployments, feature flags) that limit the blast radius of a bad deployment.
 
@@ -169,7 +169,7 @@ Release engineering is the discipline of ensuring that software can be built, te
 
 ## Observability & Monitoring
 
-See also: [Observability](./observability.md)
+See also: [Observability](observability/index.md)
 
 Observability is the property of a system that allows you to understand its internal state from its external outputs (logs, metrics, traces). Monitoring tells you *that* something is wrong; observability helps you figure out *why*. Modern SRE practice treats the three pillars — metrics, logs, and distributed traces — as a unified telemetry layer, not three separate tools.
 
@@ -177,7 +177,7 @@ Observability is the property of a system that allows you to understand its inte
 
 ## Advanced Reliability
 
-See also: [Chaos Engineering](./chaos_engineering.md), [SRE Measurements](./sre_measure.md)
+See also: [Chaos Engineering](reliability-engineering/chaos_engineering.md), [SRE Measurements](reliability-engineering/sre_measure.md)
 
 Advanced reliability topics include chaos engineering (deliberately injecting faults to find weaknesses before they become incidents), load shedding and backpressure patterns, multi-region active/active architectures, and the use of game days to rehearse incident response. These are the techniques that separate a team that survives incidents from one that prevents them.
 

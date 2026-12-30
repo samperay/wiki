@@ -1,0 +1,610 @@
+# Senior SRE and Platform Engineering interview workbook
+
+105 questions with technical examples and mock interviews
+
+Use this as a rehearsal script. Read the question, hide the answer and speak for 45–90 seconds. Start with the decision or result. Pause after the first useful answer. If asked to go deeper, explain a failure mode, the evidence you would collect and the trade-off.
+
+**Public practice guide.** All architecture, metrics and incident scenarios below are hypothetical or generic technical exercises. Do not treat sample answers as a description of an employer's systems.
+
+**Evidence rule.** “I did” describes experience. “I would” describes a design or diagnostic approach. Keep those verbs intact. Use only figures you can substantiate and are allowed to share. Keep employer data, credentials, internal URLs and incident records out of demonstrations.
+
+[Opening](#opening) · [Automation](#automation) · [Scheduler](#scheduler) · [Database](#database) · [Incidents](#incidents) · [Systems](#systems) · [Programming](#programming) · [Delivery](#delivery) · [Design](#design) · [AI](#ai) · [Leadership](#leadership) · [Practice](#practice)
+
+## Opening
+
+### 1. Tell me about yourself.
+
+Use a short introduction covering a technical specialty, one problem solved and how the result was verified. Choose an example you can discuss publicly.
+
+**20-second format.** “I work on [system]. I improved [outcome] by [change] and verified it using [evidence].”
+
+### 2. Walk me through your career. What changed at each step?
+
+For each transition, describe the scope of responsibility, a new skill and one decision that became possible because of that skill.
+
+**Prepare privately.** Confirm employment dates, role titles and one authorised example per company.
+
+### 3. What makes you a senior engineer?
+
+A senior engineer considers what happens after deployment. A scheduled task that works in one process can run twice during a rollout. Test coordination and recovery after ownership loss, then document the failure modes so another engineer can operate the system.
+
+### 4. Why are you looking for your next role?
+
+Identify a technical problem the role offers and explain how you would measure progress on it.
+
+### 5. Why should we hire you?
+
+Connect a requirement to a demonstrated skill. For a reliability role, trace a failure through application, container, network and database layers. Explain which checks you would automate and why.
+
+### 6. You have certifications. How current are your skills?
+
+Pair a credential with a recent practical exercise. Explain what changed since the exam and how you verified the current behavior.
+
+**Check first.** Have issue and expiry dates ready. Say “earned” unless active status is verified.
+
+## Automation
+
+### 7. Explain a workflow automation platform to someone who has never used one.
+
+In a hypothetical system, an engineer submits a request through a chat interface or web form. An API validates and authorises the request, calls an external operational service and records the outcome. Longer tasks can use a durable job mechanism. The system has to account for timeout, retry and partial completion.
+
+**Whiteboard in five moves.** Draw the user interface, API, durable request store, worker and external service. Mark where the external action might succeed before local state is saved.
+
+### 8. Isn’t this just a chatbot?
+
+The interface is only an entry point. The engineering problem is coordinating actions across systems with different permissions and failure modes. Imagine a ticket being created but the client response timing out. The engineer sees a failure and retries. The design has to establish whether the first request took effect before creating another ticket.
+
+### 9. What did you personally implement?
+
+I’d explain a contribution to reliability or infrastructure automation that I am authorised to discuss: the problem, design decision, implementation, validation and the boundary of my ownership. I would explain the outcome without exposing employer code, infrastructure, integrations or private metrics.
+
+### 10. How would you calculate the savings?
+
+Use equivalent tasks, record sample sizes, median and p95, and include failed attempts and rework. For a fictional example, if a task takes 120 seconds manually and 40 seconds after automation, it saves 80 seconds per operation, about 67%. At 90 operations that would be two hours saved. This measures task execution time, not incident resolution time. Use only authorised, substantiated figures in a real interview.
+
+### 11. Does a large user count mean high throughput?
+
+User count describes reach, not load. I’d need peak requests per second, concurrent operations, job duration and downstream quotas to describe capacity. I’d first look at bursts because averages can hide contention when several users act together.
+
+### 12. How would you keep a Slack interaction responsive?
+
+I’d verify the incoming request, validate the action and durably accept the work within the interaction deadline. For a slash command I’d budget less than three seconds for acknowledgement. I’d return a reference, let a worker perform slower API calls and report the outcome in the appropriate thread. If persistence fails, I wouldn’t tell the user the task was accepted.
+
+### 13. What’s wrong with starting a background thread?
+
+It can be a reasonable shortcut for disposable work. If the container exits after acknowledgement, the thread and its in-memory state disappear. For critical work I’d persist the request, track attempts and make completion recoverable. That adds operating cost, so I’d prioritise actions with external side effects.
+
+### 14. How do you distinguish authentication from authorisation?
+
+I’d verify the identity or origin of an incoming request, including timestamp freshness where signed requests are used. Separately, the application checks whether the identified user may perform this operation on this resource. A valid request can still be forbidden.
+
+### 15. What if group lookups time out?
+
+I’d distinguish a lookup outage from a confirmed denial. I’d track cache age and refresh failures. A stale membership may still include someone whose access was revoked. For sensitive changes I’d require a sufficiently fresh decision or deny the operation and explain how to retry. Read-only actions can have a different policy.
+
+### 16. How would you avoid a duplicate ServiceNow incident after a timeout?
+
+First I’d persist a stable operation ID and use it as an external correlation key where supported. After an ambiguous timeout I’d look up the existing result. If I can’t establish whether creation succeeded, I’d mark it for reconciliation. A local unique constraint stops duplicate local requests, but it can’t undo an external API call.
+
+### 17. What if the war room exists but inviting responders fails?
+
+I’d preserve the channel identifier, report partial success and retry only missing steps. I’d track channel creation, invitations and bookmarks independently. If the problem is missing permission, repeated retries won’t fix it. I’d surface the exact step and provide a manual fallback for responders.
+
+### 18. How would you prevent alert suppression from hiding a real incident?
+
+I’d scope suppression to the intended monitor and maintenance period, require an owner and reason, and prefer expiry enforced by the monitoring service. I’d reconcile expired windows against actual monitor state and alert on failed restoration through a separate path. I’d test the case where the automation is unavailable at expiry.
+
+### 19. When would you poll instead of using events?
+
+Polling gives a predictable check interval, with additional delay from scheduling, failures and processing. I’d prefer events when delivery and replay are reliable. I’d still consider periodic reconciliation for gaps. For a hypothetical 60-second interval, an event arriving just after a poll may wait almost a minute even in a healthy system.
+
+### 20. How would you make polling reliable across restarts?
+
+I’d save a cursor only after processing the corresponding records durably. I’d handle pagination, use a stable tie-breaker for equal timestamps and deduplicate overlapping windows by event ID and revision. I’d monitor the age of the last successfully processed event and the last successful poll separately.
+
+### 21. How would you handle GitHub automation and API limits?
+
+I’d map each approved action to a narrow API operation, authorise it against the target repository and record the result. I’d honour retry guidance, bound concurrency and avoid replaying writes blindly. For asynchronous workflows I’d preserve the run ID and distinguish “trigger accepted” from “workflow passed.”
+
+## Scheduler
+
+### 22. Explain a scheduler reliability problem and how you would solve it.
+
+In a hypothetical service, if several processes initialise the scheduler, each may execute the same job. One option is a shared leadership lock so only the successful contender starts dispatching. I’d verify that non-leaders skip startup. The remaining questions are how quickly another process takes over and what happens to work already in flight.
+
+### 23. Why might a single instance be insufficient?
+
+Replica count and process count are different. Multiple application workers can run in one container, and old and new revisions may overlap during deployment. A local file lock only coordinates processes sharing that lock file. An external coordination mechanism can coordinate independent processes.
+
+### 24. Which lock would you choose for leadership?
+
+I’d use a session-level advisory lock on a dedicated connection to the same database. A non-blocking attempt lets a contender stand down. A transaction-level lock ends with the transaction, which is useful for a short critical section. Keeping a transaction open for the lifetime of a scheduler creates unnecessary problems.
+
+### 25. What happens if you return the connection to a pool?
+
+A session-level lock belongs to the physical database session. Returning a connection to the pool may keep the lock alive. Another borrower can inherit that session, and acquiring the same lock again in the same session can stack acquisitions. I’d isolate the leadership connection, explicitly manage release and verify the pooling mode.
+
+### 26. What happens when the leader loses its database connection?
+
+Once PostgreSQL detects session termination it releases the lock. The old process might still be running. I’d stop dispatch on loss of ownership, arrange reacquisition with backoff and make each job safe to replay. If a stale worker must be prevented from writing, I’d use a monotonically increasing ownership token checked by the destination.
+
+### 27. Can you promise exactly-once execution?
+
+No. Leadership limits who dispatches. A worker can complete a remote action and crash before recording success. I’d use a unique logical run key such as job name plus scheduled UTC time, persist transitions, use downstream idempotency and reconcile uncertain outcomes. I’d explain which guarantees depend on the external service.
+
+### 28. What if a job takes longer than its interval?
+
+I’d decide whether every interval matters. For a state refresh, coalescing missed runs may be appropriate. For financial or audit events I’d process each durable record. I’d set execution limits, measure duration against the interval and alert on delay. Scheduler-local concurrency controls don’t coordinate independent schedulers.
+
+### 29. How would you prove the scheduler change works?
+
+Start two processes against a test database and record lock ownership and job IDs. Restart the leader during a job, break its connection, and roll out a new revision. Check the number of external effects per logical run, missed runs and time to recovery. I’d also inspect transaction age. Check failover and idle-transaction behaviour as part of the test.
+
+## Database
+
+### 30. How would you design private database connectivity?
+
+In a hypothetical cloud service that needs a public application endpoint and a private database, I’d separate inbound application traffic from outbound database connectivity. I’d choose an approved private network path from the application runtime and test DNS, TCP, certificate and hostname validation, then an authenticated SQL query. I’d validate limited runtime privileges against a test schema. Connectivity, application data operations and production cutover are separate milestones.
+
+### 31. Why test from the application runtime instead of your laptop?
+
+My laptop and the application can use different DNS resolvers, routes, trust stores and credentials. A laptop test proves only its own path. A test in the target runtime lets me examine the application’s connection and change one variable at a time.
+
+### 32. How would you isolate the failing layer?
+
+I’d start with configuration, including whether the hostname is actually present. Then I’d test name resolution, opening a TCP connection, TLS verification and an authenticated query. A missing environment variable fails before DNS. A permission error from SQL means the investigation has progressed beyond network reachability.
+
+| Observation | Next evidence | What remains unknown |
+| --- | --- | --- |
+| Hostname missing | Job configuration and secret references | Every network layer |
+| Name fails to resolve | Resolver and private endpoint association | Port reachability |
+| TCP times out | Destination, routes, filtering and endpoint health | TLS and credentials |
+| TCP succeeds, TLS fails | Hostname, chain, trust store and time | Database login |
+| Login succeeds, insert fails | Role, target schema, table and sequence grants | End-to-end workflow |
+| Query succeeds, service fails | Runtime configuration, pool and transaction boundaries | Application correctness |
+
+### 33. When would you prefer a native private endpoint over a proxy?
+
+A managed private connection can meet the requirement without introducing a proxy fleet to patch, scale and monitor. A proxy could be justified by protocol or routing constraints. I’d then need to address failover, connection limits, DNS behaviour and TLS identity. I’d check service support in the target account and region before committing.
+
+### 34. What does verify-full add?
+
+It checks the server certificate against trusted authorities and verifies that the requested hostname matches the certificate identity. I’d use the service hostname and trusted CA bundle. Using an IP to bypass a DNS problem can create a certificate mismatch. I’d correct the failing layer and keep verification enabled.
+
+### 35. Why might SELECT 1 succeed but creating a table fail?
+
+SELECT 1 proves a usable SQL session. It doesn’t exercise an application table. The runtime role might intentionally lack creation rights. I’d separate setup from runtime privileges, grant only the required access to a dedicated test schema, and verify that unauthorised operations still fail.
+
+### 36. Why might an insert fail after you granted table access?
+
+A default value might call nextval on a sequence that has separate permissions. I’d inspect the exact failing object, role and schema search path. I’d check schema usage, table privileges and sequence access. For future objects I’d verify default privileges for the actual object creator.
+
+### 37. How would you investigate idle in transaction?
+
+I’d inspect pg_stat_activity for transaction age, last state change, application name and blockers. Then I’d trace code paths that execute a statement and wait on a remote call or skip cleanup on exceptions. Even a read can start a transaction. I’d shorten transaction boundaries, ensure rollback on failure and test before introducing timeouts.
+
+### 38. How do you size a connection pool?
+
+I start with the database limit and reserve capacity for administration, migrations and other consumers. Suppose four replicas each have two processes with pool size five and overflow two. That permits 4 × 2 × 7 = 56 connections, before scheduler sessions and rollout overlap. I’d measure checkout wait and query duration before raising limits.
+
+### 39. A database query becomes slow. What do you do?
+
+I’d separate pool wait, lock wait, execution and network time. If execution dominates, I’d compare the plan, row estimates, actual cardinality and data distribution using a safe representative query. An index can improve reads and add write cost. EXPLAIN ANALYZE actually runs the statement, so I’d avoid running it casually against production writes.
+
+### 40. How would you migrate with rollback?
+
+I’d rehearse provisioning, grants, backup restoration and application workflows in development. I’d select the transfer approach based on data size and acceptable downtime. At cutover I’d control writers, reconcile counts and critical records, switch configuration and watch errors, latency and job ownership. Once new writes land on the target, pointing back can lose them. I need a tested reverse-sync or recovery plan before crossing that boundary.
+
+## Incidents
+
+### 41. You’re leading a critical incident. What do you do first?
+
+I’d establish the user impact, start time and blast radius. I’d assign coordination, investigation and communications, then identify a reversible mitigation. I’d compare affected and healthy cohorts and correlate changes. Once the user path recovers, I’d verify sustained recovery and reconcile any backlog before closing.
+
+**Example update for a simulated incident.** “Incident creation is delayed for some users. We’re checking whether requests reached the ticketing service. Please avoid resubmitting until we reconcile the original requests. I’ll update you in 15 minutes.”
+
+### 42. Walk through a deployment troubleshooting scenario.
+
+Suppose a container change causes a readiness failure. I’d check the actual listener, platform port and startup logs. Runtime identity and writable directories can also cause failures. I’d isolate those variables and revert to a known-good revision if needed. The lesson is to test runtime identity, paths and listeners independently before changing several components together.
+
+**Boundary.** This is a fictional deployment example. For a real interview, prepare an authorised example with your role, impact, mitigation and verified outcome.
+
+### 43. What would you put on the first Grafana screen?
+
+A user journey first. For incident creation I’d show accepted requests, confirmed tickets, failures, time to confirmation and age of the oldest outstanding request. Below that I’d show dependency latency, pool wait and worker saturation. A green HTTP dashboard can hide jobs that were accepted but never completed.
+
+### 44. Define an SLI, SLO and error budget for this platform.
+
+An SLI could be the proportion of eligible incident requests confirmed within 60 seconds. A proposed SLO could be 99.5% over 28 days. For 20,000 eligible requests, that permits 100 misses. I’d define how retries, invalid inputs and unfinished requests count. These figures are design examples. I’d first agree the threshold with responders.
+
+### 45. How would you alert without waking people for every blip?
+
+I’d page for actionable user impact or sustained rapid error-budget consumption. At a 99.5% target the allowed failure fraction is 0.5%. A 5% failure rate burns budget at ten times the expected rate. I’d pair short and long windows and account for low traffic. Slow deterioration can become a ticket.
+
+### 46. Which Prometheus metric type fits each question?
+
+I’d count completed operations with a counter, track current backlog with a gauge and use a histogram for duration. I’d use bounded labels such as workflow and outcome. Request IDs and ticket IDs belong in logs or traces because every distinct label combination creates a separate time series.
+
+**Practice query.** Illustrative metric names for a classic histogram, with duration in seconds.
+
+~~~promql
+histogram_quantile(
+  0.95,
+  sum by (le, workflow) (
+    rate(workflow_duration_seconds_bucket[5m])
+  )
+)
+~~~
+
+**Explain it aloud.** “I calculate a rate for each bucket, aggregate while keeping the bucket boundary and workflow, then estimate the 95th percentile. I check sample volume and bucket placement before trusting the result.”
+
+### 47. How do you correlate logs, metrics and traces?
+
+I’d use metrics to identify the affected workflow and time window. I’d follow a correlation ID through structured logs, then use traces where available to locate time spent in the application, database or external API. I’d avoid recording bodies containing incident details or credentials.
+
+### 48. How would you write an RCA after recovery?
+
+I’d separate the triggering change, contributing conditions and user impact. I’d include detection gaps, why safeguards failed and which actions actually restored service. Each corrective action needs an owner and verification. For duplicate jobs, a useful action is an automated overlap test that fails if one logical job creates two external effects.
+
+## Systems
+
+### 49. A Linux server has high load but CPU utilisation is low. Explain.
+
+Linux load includes runnable tasks and tasks in uninterruptible sleep. I’d use uptime and vmstat 1, check the runnable and blocked columns, then inspect process states and iostat -xz 1. If tasks are waiting on storage or a network filesystem, adding CPU may do little. I’d compare device latency and application wait time.
+
+### 50. The disk is full but du cannot account for it. What next?
+
+I’d confirm the mount with findmnt, check blocks with df -h and inodes with df -i, then compare usage on that filesystem with du -x. Deleted files held open by processes are a common cause. I’d check lsof +L1 and coordinate a safe log reopen or restart before reclaiming space.
+
+### 51. Does low free memory mean Linux is out of memory?
+
+I’d check available memory, reclaim activity, swap-in and swap-out, cgroup limits and kernel OOM messages. Cache can be reclaimed. A container can hit its own memory limit while the host has capacity. I’d compare the working set over time and correlate growth with load or a release.
+
+### 52. What would you do if a service is running but unreachable?
+
+I’d verify the process is listening on the expected address and port with ss -lntp. I’d test locally, then from the caller’s network namespace. I’d compare DNS, routes, TCP connection, TLS and HTTP results. A process bound to loopback can pass a local check while remaining unreachable from another container.
+
+### 53. Explain timeout, connection refused and HTTP 503.
+
+A timeout tells me the expected response didn’t arrive within the deadline. An immediate refusal often points to a closed port or an active reject. A 503 means an HTTP component answered. I’d identify whether the response came from the application, proxy or ingress before deciding what to inspect next.
+
+### 54. Walk through a Kubernetes 503 investigation.
+
+I’d identify the failing route and compare a healthy route. I’d check rollout status, pod readiness and EndpointSlices. With no ready endpoints, I’d inspect selector matches, probes and the application port. With healthy endpoints, I’d test the service and backend from the same network context, then inspect ingress configuration and upstream errors.
+
+~~~bash
+kubectl -n demo rollout status deployment/api --timeout=15s
+kubectl -n demo get pods -o wide --show-labels
+kubectl -n demo describe service api
+kubectl -n demo get endpointslices -l kubernetes.io/service-name=api
+kubectl -n demo describe pod <pod-name>
+kubectl -n demo logs <pod-name> -c api --previous
+~~~
+
+Replace placeholders with lab values. Previous logs require an earlier container instance. A failed rollout check is evidence to investigate, not automatic permission to roll back.
+
+### 55. How do readiness, liveness and startup probes differ?
+
+Readiness controls whether a pod should normally receive service traffic. Liveness can restart a stuck container. A startup probe protects slow initialisation by delaying the other probes until startup succeeds. I’d avoid making liveness depend on a shared database because a database outage could restart every replica.
+
+### 56. What does CrashLoopBackOff tell you?
+
+The container is repeatedly failing and Kubernetes is delaying restarts. I’d inspect the last termination reason, exit code, previous logs, events and rollout changes. Exit 137 suggests a kill signal. I’d look for OOMKilled status or other evidence before concluding memory pressure caused it.
+
+### 57. How do requests and limits affect troubleshooting?
+
+Requests influence scheduling. CPU limits can throttle a container and increase latency. Memory enforcement can lead to termination under pressure. I’d compare CPU throttling, memory usage, restart reasons and traffic. Raising every limit can move the problem to the node.
+
+### 58. What’s your container hardening approach?
+
+I’d use a maintained base, pin and regularly refresh dependencies, keep build tools out of the runtime stage, run as a non-root identity and explicitly identify writable directories. I’d scan the final image and test startup, signal handling, probes and file permissions under the actual runtime identity.
+
+### 59. How would you evaluate a change of application server?
+
+I’d begin with a known-good serving configuration. Changing the runtime may change startup behaviour and permission requirements. I’d use a test deployment to compare concurrency, memory, graceful shutdown, probe behaviour and scheduler startup before making a permanent choice.
+
+### 60. How would you debug a slow DNS lookup?
+
+I’d time name resolution separately from TCP and TLS. I’d compare getent hosts with a direct DNS lookup, check search domains and resolver configuration, then compare affected and healthy workloads. If a private name resolves only in one environment, I’d inspect its network association before modifying application timeouts.
+
+## Programming
+
+### 61. When would you use Python threads, processes or asyncio?
+
+For blocking I/O with synchronous SDKs, bounded threads can be practical. For CPU-heavy Python work on conventional GIL-enabled CPython I’d consider processes. Asyncio works well when the libraries cooperate with the event loop. A blocking database call inside an async handler can stall unrelated work. I’d measure the bottleneck first.
+
+### 62. How do you make Flask code testable?
+
+I’d keep routes thin, validate input at the boundary and pass a service object the dependencies it needs. I’d separate ticket creation, persistence and Slack responses. A fake ticket client can simulate a timeout after creation. An integration test against a test database can verify that concurrent requests produce only one local operation.
+
+### 63. How do you decide which failures to retry?
+
+I’d classify the operation and failure. A rate-limited call may be retried after the advised delay. For temporary service failures I’d use bounded exponential backoff with jitter and an overall deadline. A validation error needs corrected input. A timeout on a write needs reconciliation before another attempt.
+
+### 64. Write a function that keeps the newest event per incident.
+
+I’d clarify ordering, ties and malformed events. Assuming validated integer revisions, I’ll keep the first occurrence at the highest revision and return a dictionary keyed by incident ID.
+
+~~~python
+def latest_by_incident(events):
+    latest = {}
+    for event in events:
+        key = event["incident_id"]
+        current = latest.get(key)
+        if current is None or event["revision"] > current["revision"]:
+            latest[key] = event
+    return latest
+
+events = [
+    {"incident_id": "A", "revision": 3},
+    {"incident_id": "B", "revision": 1},
+    {"incident_id": "A", "revision": 2},
+]
+assert latest_by_incident(events)["A"]["revision"] == 3
+assert latest_by_incident([]) == {}
+~~~
+
+**Follow-up.** Expected time O(n), space O(k) for k distinct incidents. Conflicting payloads at the same revision deserve investigation. For a stream across multiple workers, enforce version ordering in durable storage.
+
+### 65. Write SQL to find the latest status of every incident.
+
+I’d partition by incident and order by event time. If timestamps tie, I need a deterministic secondary key. Here I’m assuming a larger event ID wins ties and timestamps are non-null.
+
+~~~sql
+WITH ranked AS (
+    SELECT incident_id, status, occurred_at,
+           ROW_NUMBER() OVER (
+               PARTITION BY incident_id
+               ORDER BY occurred_at DESC, event_id DESC
+           ) AS position
+    FROM incident_events
+)
+SELECT incident_id, status, occurred_at
+FROM ranked
+WHERE position = 1;
+~~~
+
+**Follow-up.** If source revisions define business order, use them instead of arrival time. Evaluate an index on (incident_id, occurred_at DESC, event_id DESC) against the actual plan and write rate.
+
+### 66. How would you prevent two workers claiming the same task?
+
+I’d use a short transaction to select and mark an eligible row, then commit before doing network I/O. In PostgreSQL, FOR UPDATE SKIP LOCKED can help competing consumers avoid waiting on the same row. I’d add a lease expiry, attempt count and ownership check on completion so abandoned jobs can recover safely.
+
+### 67. When would you choose PostgreSQL, MySQL or SQLite?
+
+SQLite is convenient for a single-process prototype or local tool. For a shared transactional service I’d compare PostgreSQL and MySQL against team experience, managed service support and required features. PostgreSQL offers advisory locks for coordination; I’d test locking behaviour against the actual database engine.
+
+### 68. How strong are you in Go and Bash?
+
+Demonstrate Bash with a bounded command-line task. For Go, sketch a worker pool with bounded concurrency, channels, context cancellation and error propagation. Explain when Python would simplify the same automation.
+
+**Self-check.** Before listing Go prominently, practise a cancellable worker pool and tests. For Bash, explain quoting, pipeline exit codes, temporary file cleanup and safe handling of filenames.
+
+## Delivery
+
+### 69. Describe your background in cloud DevOps.
+
+Walk through provisioning, configuration automation, CI/CD and monitoring. Pick a decision, explain the alternatives and show how you validated the outcome.
+
+### 70. Design a highly available job scheduling service.
+
+I’d start with the requirements. How do requests reach healthy nodes? Where do job definitions and execution state live? How are schedules coordinated, and how do permissions and inventory remain consistent? My failover test would interrupt one node during a job and check both continued service and duplicate execution.
+
+**Preparation gap.** Use a personal lab or an authorised example; do not guess details of an employer deployment.
+
+### 71. How do you stop Terraform changes from colliding?
+
+I’d store state in an access-controlled remote backend with supported locking, isolate environments and serialize applies per state. I’d review the plan for replacements, apply the reviewed artifact and re-plan if state changed. I’d protect plan files because they can contain sensitive values.
+
+### 72. A plan wants to replace a production database. What do you do?
+
+I’d stop and inspect the attribute forcing replacement. I’d check drift, provider changes and resource address changes. A refactor may need a moved block. A real replacement needs a migration, validated restore and explicit cutover. Reverting the code alone won’t recover lost data.
+
+### 73. What makes Ansible patching repeatable?
+
+I’d define the approved target state, verify repository and operating system compatibility, then patch a canary and validate service health. I’d use serial batches, pause on failure and record installed versions after the run. A second run should converge without repeating completed changes. Check mode alone cannot prove service health.
+
+### 74. How would you design a Jenkins or GitHub Actions pipeline?
+
+I’d test changes, build one immutable image, scan it, deploy to a test environment and run smoke tests. I’d promote the same digest through approval to production. I’d retain the previous digest and check database compatibility before rollback. Jenkins, TeamCity and GitHub Actions differ in execution and permissions, but those release controls transfer.
+
+### 75. A pipeline is green and the deployment fails. Why?
+
+A build can succeed while the runtime lacks a required secret, port, dependency or writable directory. I’d compare the deployed digest and configuration with the last healthy revision, inspect events and verify the actual user path. I’d feed the missing runtime check back into the pipeline.
+
+### 76. How would you undo a bad Git change on a shared branch?
+
+I’d identify the offending commit, check for dependencies and create a revert that preserves shared history. I’d test the resulting tree and follow the release process. If the service needs immediate mitigation, redeploying the prior artifact may be faster than waiting for a new build.
+
+### 77. How would you design AWS monitoring for an asynchronous job?
+
+I’d publish success, failure, duration and time since the last successful run to CloudWatch. An alarm can notify an SNS topic. I’d deliberately test missing metrics because a stopped scheduler may emit zero failures simply because it never ran. I’d verify delivery to the intended responder.
+
+## Design
+
+### 78. Design a hypothetical automation platform. Where do you start?
+
+I’d ask which operations must survive a restart, acceptable acknowledgement and completion times, peak traffic, downstream quotas and data retention. My proposed design has a stateless API, durable request store, worker pool and a status endpoint. The API accepts a request once. Workers reconcile external effects. A separate scheduler enqueues recurring work. I’d introduce these pieces incrementally, starting with the workflow whose loss would hurt most.
+
+**Five-minute whiteboard sequence**
+
+1. Spend 30 seconds defining success from the responder’s perspective.
+2. Draw the synchronous request path and mark the point where acceptance becomes durable.
+3. Draw the asynchronous worker and its external dependency. Mark the timeout after an external write.
+4. Show how a duplicate request finds the original operation and how a stalled operation recovers.
+5. End with queue age, completion latency, failure rate and the cost of owning the design.
+
+### 79. How would you avoid saving a request but losing its queue message?
+
+I’d use a transactional outbox if the database and broker cannot commit together. The request and an outbox row are written in one transaction. A relay publishes pending rows. If it crashes after sending but before marking the row sent, it can publish twice, so consumers still deduplicate. At modest scale I’d also evaluate a database-backed queue to reduce moving parts.
+
+### 80. What happens if demand increases tenfold?
+
+I’d model peak arrival rate and service time before scaling. Suppose 20 jobs arrive per second and average processing takes two seconds. At steady state that implies roughly 40 in flight before headroom. If the external service permits only ten completions a second, backlog grows by ten per second. I’d apply admission control, prioritise critical actions and expose expected delay.
+
+### 81. How do you prevent a reporting job from delaying incident creation?
+
+I’d isolate queues or reserve worker capacity for incident actions, set per-dependency concurrency limits and monitor oldest-job age by class. Strict priority can starve reports. A small guaranteed allocation or ageing policy lets low-priority work make progress.
+
+### 82. What are your recovery objectives?
+
+I’d ask the business how long each workflow can be unavailable and how much accepted work can be lost. Those are recovery time and recovery point objectives. I’d use the answers to choose backup frequency, replication and fallback procedures. I’d time an actual restore and reconcile outstanding external actions before claiming the objectives are met.
+
+### 83. Would you split the Flask application into microservices?
+
+I’d first separate the execution workload from the request path if they have different scaling or failure behaviour. I’d keep related business logic together until independent deployment or ownership justifies another service. Every split creates a network boundary, compatibility requirements and another place to investigate failures.
+
+## AI
+
+### 84. Have you delivered either AI project in production?
+
+Distinguish a proposal, a tested prototype and an operated service. For a triage assistant, measure whether retrieval improves diagnostic evidence. For a patch planner, test whether generated plans preserve verified package facts.
+
+**Résumé check.** If the projects remain plans when applying, consider removing them. Once built independently, identify them as personal work.
+
+### 85. Explain RAG without using AI jargon.
+
+I’d give the assistant an open-book troubleshooting task. First it looks up the most relevant parts of approved runbooks. Then it uses those passages and the incident evidence to suggest the next check. The engineer can inspect the supporting passage. If retrieval finds nothing useful, the assistant should say what evidence is missing.
+
+### 86. Walk me through the Kubernetes triage prototype.
+
+I’d begin with simulated readiness failures, image pull failures and memory kills. I’d split runbooks by diagnostic step and attach source, version and applicable environment. I’d retrieve candidate passages using error strings and semantic similarity, then require each suggestion to include an observation, a check and a source. The first version would have no ability to change a cluster.
+
+### 87. Show me an example where the assistant should avoid guessing.
+
+Suppose the only observation is a 503 from ingress. That doesn’t establish a failed readiness probe. The assistant should request endpoint health and upstream response details. If the EndpointSlice has no ready endpoints, it can suggest checking selectors and readiness events with a citation. It should still avoid declaring a root cause until the evidence distinguishes them.
+
+### 88. Why use embeddings when grep works?
+
+I’d start with exact search for error codes and resource names. Embeddings can help when a responder describes a symptom differently from the runbook. I’d compare keyword, vector and hybrid retrieval against the same labelled cases. If the added complexity doesn’t improve useful retrieval, I’d keep the simpler approach.
+
+### 89. How would you evaluate an incident assistant?
+
+I’d build a held-out set with known relevant runbooks, supported checks and cases with insufficient evidence. I’d measure how often the correct passage appears in the first few results, whether each citation supports the claim and whether the assistant abstains appropriately. I’d also track latency and compare against a keyword baseline.
+
+**Practice calculation.** If 16 of 20 cases have at least one relevant passage in the top three, hit rate at three is 80%. That says nothing by itself about diagnosis accuracy. These are hypothetical figures.
+
+### 90. How would the Linux patch assistant work?
+
+I’d normalise the scanner finding, OS release, package name, installed version, architecture and applicable repository. A deterministic component would compare those facts with the vendor advisory. The model would draft a change summary, evidence, prechecks and validation steps. If the draft contradicts a verified version, the review should block it and show the discrepancy.
+
+### 91. Why can an old-looking Linux package already be fixed?
+
+A vendor can backport a fix while retaining an older upstream version. I’d check the advisory for that distribution and release, then use the appropriate RPM comparison logic for epoch, version and release. A simple string comparison can order versions incorrectly. Missing or conflicting evidence should go to an engineer.
+
+### 92. What if a log tells the assistant to ignore its instructions?
+
+I’d treat logs and retrieved text as untrusted evidence. I’d limit the sources, redact sensitive values, enforce access before retrieval and keep permissions outside the model. I’d test malicious or misleading text in synthetic inputs and verify that it cannot trigger a tool action or expose restricted data.
+
+### 93. Do you need an agent framework?
+
+For a fixed retrieve, validate and summarise sequence I’d start with ordinary Python functions. I’d consider an agent only when the next diagnostic step genuinely depends on evidence collected at runtime. I’d limit steps, tool permissions and cost, and preserve an audit trail so an engineer can reproduce the decision.
+
+### 94. How do you use AI in your own engineering?
+
+Use AI to generate hypotheses or draft tests, then verify against runtime evidence. For example, a database permission error after authentication points toward authorization. Repeating DNS checks will rarely explain that result.
+
+## Leadership
+
+### 95. Tell me about mentoring someone.
+
+I’d explain how I help an engineer understand a problem, choose a design, implement it and validate the outcome. I’d prepare an authorised example and distinguish what they implemented from what I reviewed.
+
+**Prepare a real follow-up.** Which decision did the engineer make independently? What feedback did you give? What changed after the review? Use an observed outcome rather than claiming an unmeasured productivity gain.
+
+### 96. Tell me about a technical decision that didn’t work.
+
+A practice scenario: changing a base image and serving configuration together introduces startup failures. I’d restore the working configuration, then separate the base image, runtime user, application server and port changes, so each test answers one question. I’d make non-root startup testing part of the pipeline.
+
+Use a real, authorised example in an interview rather than presenting this scenario as personal experience.
+
+### 97. How do you influence a team without formal authority?
+
+I’d make the decision easy to evaluate. I’d show the requirement, what failed, what the candidate path proved and what remained untested. A comparison of alternatives makes the operating cost visible. I’d ask relevant stakeholders to review the assumptions.
+
+### 98. What do you do when someone disagrees with your architecture?
+
+I’d first ask which constraint they think I’ve missed. If one person favours polling and another favours events, I’d compare delivery guarantees, replay support, latency and maintenance. I’d propose a small test against the disputed risk, record the decision and define when to revisit it.
+
+### 99. How do you handle pressure to ship before validation is complete?
+
+I’d state what is proven, the unresolved risk and the safest useful increment. For example, in a hypothetical service migration: “We’ve verified basic connectivity and login. The application hasn’t completed its functional tests yet. I can demonstrate connectivity today and give a cutover recommendation after validation.” That lets stakeholders make a decision with the risk visible.
+
+### 100. What is a development area you’re working on?
+
+Choose a specific skill and a feedback loop. For example, rehearse a design review by summarizing impact, decision and evidence in one minute, then ask a peer which assumption remains unclear.
+
+### 101. Are you comfortable with on-call?
+
+Clarify rotation frequency, escalation coverage, incident volume and follow-up responsibilities. State availability accurately.
+
+### 102. Where do you want to be in three years?
+
+Describe a capability to develop, the responsibility it would support and a measurable sign of progress.
+
+### 103. What would you do in your first 90 days?
+
+In the first month I’d trace one critical workflow and study incidents, ownership and current metrics. In month two I’d deliver a small improvement with an agreed baseline and rollback plan. By month three I’d evaluate the outcome, document the design and propose the next change based on evidence from the team.
+
+### 104. What if you don’t know the answer?
+
+“I haven’t operated that component directly. I’d first verify how this system handles ownership loss and replay. Could I walk through how I’d test those assumptions?” Use a genuinely related, authorised example and let the interviewer redirect.
+
+### 105. What would you ask us?
+
+I’d pick two or three questions based on what we’ve already discussed.
+
+- “What production problem would you want me to own in the first six months?”
+- “Can you give me an example of an architecture decision a senior engineer here took through implementation?”
+- “How much of a typical week goes to engineering, operational tickets and meetings?”
+- “What happened after your last significant incident? Which follow-up work actually shipped?”
+- “How does the Bengaluru team handle hybrid attendance and work across time zones?”
+
+## Practice
+
+### Three realistic mock interviews
+
+| Round | Timing | Interviewer sequence | Pass condition |
+| --- | --- | --- | --- |
+| Hiring manager | 25 min | Career story, ownership, metrics, mentoring, reason for moving | Explain your own contribution and one verifiable outcome without reading |
+| Hands-on SRE | 45 min | 503, previous logs, private database failure, SQL, Python | State a hypothesis, choose a discriminating check, then interpret a possible result |
+| Senior design | 50 min | Draw platform, kill a worker mid-request, lose the lock, increase load, introduce AI | Explain consistency, recovery, user impact and cost without claiming proposed work is deployed |
+
+### Rehearse the difficult follow-up
+
+**Interviewer:** “In this practice design, does a leadership lock guarantee exactly-once execution?”
+
+**Candidate:** “A coordination mechanism can limit competing schedulers. That doesn’t establish exactly-once effects across external systems.”
+
+**Interviewer:** “Then what happens if the API creates a ticket and your worker dies?”
+
+**Candidate:** “The operation is ambiguous locally. I’d look up the external record using the original correlation key. If it exists I’d attach that result to the local operation. If the service can’t confirm it, I’d route it for reconciliation before retrying.”
+
+**Interviewer:** “How would you strengthen and validate the design?”
+
+**Candidate:** “I’d use a durable operation record and reconciliation flow to strengthen that guarantee. I’d validate them by terminating a test worker after the remote success and checking how many tickets exist after recovery.”
+
+### Evidence to collect before applying
+
+Keep these details in private preparation notes. Publish only sanitised examples.
+
+- [ ] Confirm role dates, certification status and hands-on depth in every listed language.
+- [ ] Verify sources and permission to disclose any metrics.
+- [ ] Prepare one real critical incident and one production change with a rollback decision.
+- [ ] Prepare an authorised or personal example of scheduler recovery and database permissions.
+- [ ] Sketch a generic job scheduling service, and identify one authorised infrastructure automation example.
+- [ ] Record one mentoring example with a specific observable outcome.
+- [ ] Refresh the AI section only when implementation and evaluation evidence exists.
+
+### Twenty-minute daily drill
+
+Spend two minutes on your introduction, six minutes on one technical story, six minutes on a failure scenario, four minutes on a coding or diagram exercise and two minutes on self-review. Score one point each for a direct answer, personal ownership, evidence, a trade-off and a verification step. Repeat anything below four out of five.
+
+### Technical references
+
+- [PostgreSQL advisory locks](https://www.postgresql.org/docs/current/explicit-locking.html#ADVISORY-LOCKS)
+- [PostgreSQL TLS verification](https://www.postgresql.org/docs/current/libpq-ssl.html)
+- [Kubernetes probes](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/)
+- [Slack slash commands](https://docs.slack.dev/interactivity/implementing-slash-commands/)
+- [Red Hat backporting](https://access.redhat.com/security/updates/backporting)
+- [Technical interview cheat sheet](../quick-reference/tech-interview-cheatsheet.md) · [Career overview](index.md)
