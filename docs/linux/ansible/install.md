@@ -58,7 +58,7 @@ become_ask_pass = false
 
 Test your connectivity using ping command
 
-```
+```bash
 ansible -m ping all
 192.168.56.10 | SUCCESS => {
     "ansible_facts": {
@@ -68,3 +68,4 @@ ansible -m ping all
     "ping": "pong"
 }
 ```
+

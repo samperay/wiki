@@ -12,215 +12,215 @@ edit_uri: edit/master/docs/
 nav:
   - Home: index.md
   - Engineering Fundamentals:
-    - Linux:
-      - Basics: linux/admin/basics.md
-      - Storage: linux/admin/storage.md
-      - Bash Scripting: linux/scripting/overview.md
-      - Bash FAQ: linux/scripting/faq.md
+      - Linux:
+          - Basics: linux/admin/basics.md
+          - Storage: linux/admin/storage.md
+          - Bash Scripting: linux/scripting/overview.md
+          - Bash FAQ: linux/scripting/faq.md
   - Software Engineering:
-    - Python:
-      - Advanced Concepts: programming/python/concepts.md
-      - Data Structures:
-        - Overview: programming/python/data_structures/overview.md
-        - Linked List: programming/python/data_structures/linked_list.md
-        - Sorting: programming/python/data_structures/sorting.md
-        - Stacks: programming/python/data_structures/stacks.md
-        - Queues: programming/python/data_structures/queues.md
-        - Recursions: programming/python/data_structures/recursions.md
-        - Trees: programming/python/data_structures/trees.md
-        - Hashing: programming/python/data_structures/hashing.md
-      - Design Patterns:
-        - Solid Principles: programming/python/design_patterns/solid_principles.md
-        - Adapter: programming/python/design_patterns/adapter.md
-        - Bridge: programming/python/design_patterns/bridge.md
-        - Builder: programming/python/design_patterns/builder.md
-        - Builder Facet: programming/python/design_patterns/builder-facet.md
-        - Composite: programming/python/design_patterns/composite.md
-        - Decorator: programming/python/design_patterns/decorators.md
-        - Factory Methods: programming/python/design_patterns/factory-method.md
-        - Prototype: programming/python/design_patterns/prototype.md
-        - Singleton: programming/python/design_patterns/singleton.md
-        - Observer: programming/python/design_patterns/observer.md
-      - Pandas: programming/pandas/overview.md
-      - Python Q&A: programming/python/qa.md
-    - Git:
-      - Overview: vcontroller/git/overview.md
-      - FAQ: vcontroller/git/faq.md
-    - APIs:
-      - HTTP Protocol: nginx/http_protocol.md
-      - QUIC and HTTP3: networking/backend-protocols/quic-http3.md
-      - gRPC and Protocol Buffers: networking/backend-protocols/grpc-protobuf.md
-      - WebSockets, SSE and Long Polling: networking/backend-protocols/realtime-communication.md
-    - Go:
-      - Overview: programming/go/overview.md
-      - Basics: programming/go/basics.md
-      - Interviews FAQ: programming/go/interviews.md
-    - Clean Code:
-      - Overview: programming/clean_code/overview.md
-      - Naming: programming/clean_code/naming.md
-      - Structure: programming/clean_code/structure.md
-      - Functions & Methods: programming/clean_code/methods.md
-      - Control Structures: programming/clean_code/control_structure.md
-      - OOP Principles: programming/clean_code/ooo.md
+      - Python:
+          - Advanced Concepts: programming/python/concepts.md
+          - Data Structures:
+              - Overview: programming/python/data_structures/overview.md
+              - Linked List: programming/python/data_structures/linked_list.md
+              - Sorting: programming/python/data_structures/sorting.md
+              - Stacks: programming/python/data_structures/stacks.md
+              - Queues: programming/python/data_structures/queues.md
+              - Recursions: programming/python/data_structures/recursions.md
+              - Trees: programming/python/data_structures/trees.md
+              - Hashing: programming/python/data_structures/hashing.md
+          - Design Patterns:
+              - Solid Principles: programming/python/design_patterns/solid_principles.md
+              - Adapter: programming/python/design_patterns/adapter.md
+              - Bridge: programming/python/design_patterns/bridge.md
+              - Builder: programming/python/design_patterns/builder.md
+              - Builder Facet: programming/python/design_patterns/builder-facet.md
+              - Composite: programming/python/design_patterns/composite.md
+              - Decorator: programming/python/design_patterns/decorators.md
+              - Factory Methods: programming/python/design_patterns/factory-method.md
+              - Prototype: programming/python/design_patterns/prototype.md
+              - Singleton: programming/python/design_patterns/singleton.md
+              - Observer: programming/python/design_patterns/observer.md
+          - Pandas: programming/pandas/overview.md
+          - Python Q&A: programming/python/qa.md
+      - Git:
+          - Overview: vcontroller/git/overview.md
+          - FAQ: vcontroller/git/faq.md
+      - APIs:
+          - HTTP Protocol: nginx/http_protocol.md
+          - QUIC and HTTP3: networking/backend-protocols/quic-http3.md
+          - gRPC and Protocol Buffers: networking/backend-protocols/grpc-protobuf.md
+          - WebSockets, SSE and Long Polling: networking/backend-protocols/realtime-communication.md
+      - Go:
+          - Overview: programming/go/overview.md
+          - Basics: programming/go/basics.md
+          - Interviews FAQ: programming/go/interviews.md
+      - Clean Code:
+          - Overview: programming/clean_code/overview.md
+          - Naming: programming/clean_code/naming.md
+          - Structure: programming/clean_code/structure.md
+          - Functions & Methods: programming/clean_code/methods.md
+          - Control Structures: programming/clean_code/control_structure.md
+          - OOP Principles: programming/clean_code/ooo.md
   - DevOps & Platform Engineering:
-    - Docker:
-      - Overview: docker_k8/docker/overview.md
-      - FAQ: docker_k8/docker/faq.md
-    - Kubernetes:
-      - Architecture: docker_k8/k8/architecture.md
-      - Core Concepts: docker_k8/k8/core.md
-      - Scheduling: docker_k8/k8/scheduling.md
-      - Networking: docker_k8/k8/networking.md
-      - Storage: docker_k8/k8/storage.md
-      - Application Lifecycle Management: docker_k8/k8/applifecyclemgmt.md
-      - Cluster Maintenance: docker_k8/k8/clustermaintenance.md
-      - Minikube: docker_k8/k8/minikube.md
-    - CI/CD:
-      - Overview: cicd/overview.md
-      - GitHub Actions:
-        - Overview: cicd/github_actions/overview.md
-        - Introduction: cicd/github_actions/intro.md
-        - Triggers: cicd/github_actions/workflow_triggers.md
-        - Variables: cicd/github_actions/variables.md
-        - Matrix Strategy: cicd/github_actions/matrix_strategy.md
-        - CI/CD Pipeline: cicd/github_actions/cicd.md
-      - Jenkins:
-        - Overview: cicd/jenkins/overview.md
-        - Deploy: cicd/jenkins/deploy.md
-      - Tekton:
-        - Overview: cicd/tekton/overview.md
-        - Concepts: cicd/tekton/concepts.md
-        - Pipelines: cicd/tekton/tasks_pipelines.md
-      - Argo CD:
-        - Overview: cicd/argocd/overview.md
-        - Install: cicd/argocd/install.md
-        - Applications: cicd/argocd/applications.md
-        - Sync: cicd/argocd/sync.md
-        - FAQ: cicd/argocd/faq.md
-    - Infrastructure as Code:
-      - Terraform:
-        - Overview: cloud/terraform/overview.md
-        - FAQ: cloud/terraform/faq.md
-      - Ansible:
-        - Overview: linux/ansible/overview.md
-        - Install: linux/ansible/install.md
-    - Istio:
-      - Overview: docker_k8/istio/istio_overview.md
-      - Traffic Management: docker_k8/istio/traffic_mgmt.md
-    - Nginx:
-      - Start Here: nginx/start.md
-      - Guided Labs:
-        - 01 · Install and Serve HTTP: nginx/first-request.md
-        - 02 · Proxy and Balance: nginx/balance.md
-        - 03 · Timeouts and Failover: nginx/failure.md
-        - 04 · API Gateway Routing: nginx/gateway.md
-        - 05 · HTTPS and Renewal: nginx/https-lab.md
-        - 06 · Operations and Cleanup: nginx/operations.md
-      - Reference:
-        - Web Server: nginx/webserver_overview.md
-        - Nginx Overview: nginx/nginx_overview.md
-        - Reverse Proxy: nginx/reverse_proxy.md
-        - Load Balancer: nginx/load_balancer.md
-        - Caching: nginx/caching.md
-        - Static Assets: nginx/static_assets.md
-        - Logging: nginx/logging.md
-        - HTTP Compression: nginx/http_compression.md
-        - Access Control: nginx/access_control.md
-        - TLS and Certificates: nginx/cryptography.md
+      - Docker:
+          - Overview: docker_k8/docker/overview.md
+          - FAQ: docker_k8/docker/faq.md
+      - Kubernetes:
+          - Architecture: docker_k8/k8/architecture.md
+          - Core Concepts: docker_k8/k8/core.md
+          - Scheduling: docker_k8/k8/scheduling.md
+          - Networking: docker_k8/k8/networking.md
+          - Storage: docker_k8/k8/storage.md
+          - Application Lifecycle Management: docker_k8/k8/applifecyclemgmt.md
+          - Cluster Maintenance: docker_k8/k8/clustermaintenance.md
+          - Minikube: docker_k8/k8/minikube.md
+      - CI/CD:
+          - Overview: cicd/overview.md
+          - GitHub Actions:
+              - Overview: cicd/github_actions/overview.md
+              - Introduction: cicd/github_actions/intro.md
+              - Triggers: cicd/github_actions/workflow_triggers.md
+              - Variables: cicd/github_actions/variables.md
+              - Matrix Strategy: cicd/github_actions/matrix_strategy.md
+              - CI/CD Pipeline: cicd/github_actions/cicd.md
+          - Jenkins:
+              - Overview: cicd/jenkins/overview.md
+              - Deploy: cicd/jenkins/deploy.md
+          - Tekton:
+              - Overview: cicd/tekton/overview.md
+              - Concepts: cicd/tekton/concepts.md
+              - Pipelines: cicd/tekton/tasks_pipelines.md
+          - Argo CD:
+              - Overview: cicd/argocd/overview.md
+              - Install: cicd/argocd/install.md
+              - Applications: cicd/argocd/applications.md
+              - Sync: cicd/argocd/sync.md
+              - FAQ: cicd/argocd/faq.md
+      - Infrastructure as Code:
+          - Terraform:
+              - Overview: cloud/terraform/overview.md
+              - FAQ: cloud/terraform/faq.md
+          - Ansible:
+              - Overview: linux/ansible/overview.md
+              - Install: linux/ansible/install.md
+      - Istio:
+          - Overview: docker_k8/istio/istio_overview.md
+          - Traffic Management: docker_k8/istio/traffic_mgmt.md
+      - Nginx:
+          - Start Here: nginx/start.md
+          - Guided Labs:
+              - 01 · Install and Serve HTTP: nginx/first-request.md
+              - 02 · Proxy and Balance: nginx/balance.md
+              - 03 · Timeouts and Failover: nginx/failure.md
+              - 04 · API Gateway Routing: nginx/gateway.md
+              - 05 · HTTPS and Renewal: nginx/https-lab.md
+              - 06 · Operations and Cleanup: nginx/operations.md
+          - Reference:
+              - Web Server: nginx/webserver_overview.md
+              - Nginx Overview: nginx/nginx_overview.md
+              - Reverse Proxy: nginx/reverse_proxy.md
+              - Load Balancer: nginx/load_balancer.md
+              - Caching: nginx/caching.md
+              - Static Assets: nginx/static_assets.md
+              - Logging: nginx/logging.md
+              - HTTP Compression: nginx/http_compression.md
+              - Access Control: nginx/access_control.md
+              - TLS and Certificates: nginx/cryptography.md
   - Cloud Architecture:
-    - AWS:
-      - Cloud Practitioner Summary: cloud/aws/practitioner/summary.md
-    - IBM Cloud:
-      - Cloud Developer Overview: cloud/ibm/ibm_professional_cloud_developer.md
-      - Automation Tools: cloud/ibm/automated_dev_tools.md
-      - Application Deployment: cloud/ibm/application_deployment.md
-      - Cloud Schematics: cloud/ibm/cloud_schematics.md
+      - AWS:
+          - Cloud Practitioner Summary: cloud/aws/practitioner/summary.md
+      - IBM Cloud:
+          - Cloud Developer Overview: cloud/ibm/ibm_professional_cloud_developer.md
+          - Automation Tools: cloud/ibm/automated_dev_tools.md
+          - Application Deployment: cloud/ibm/application_deployment.md
+          - Cloud Schematics: cloud/ibm/cloud_schematics.md
   - Site Reliability Engineering:
-    - Overview: sre/overview.md
-    - Observability:
-      - Observability Fundamentals: sre/observability.md
-      - Elasticsearch:
-        - Setup & Install: monitoring/elk/elasticsearch/01_install.md
-        - Managing Documents: monitoring/elk/elasticsearch/02_managing_docs.md
-        - Mapping & Analysis: monitoring/elk/elasticsearch/03_mapping_analysis.md
-      - Logstash: monitoring/elk/logstash/overview.md
-      - Kibana: monitoring/elk/kibana/overview.md
-    - Incident Management: sre/incident_management.md
-    - Reliability Engineering:
-      - Measurements: sre/sre_measure.md
-      - Managing Complexity: sre/manage_complexity.md
-      - Release Engineering: sre/release_engineering.md
-      - Chaos Engineering: sre/chaos_engineering.md
-    - Network Performance & Capacity:
-      - Keepalive, Pooling and Timeouts: networking/performance/keepalive-pooling-timeouts.md
-      - TCP Flow and Congestion Control: networking/performance/flow-congestion-control.md
-      - Packet Loss and Tail Latency: networking/performance/packet-loss-tail-latency.md
-      - Latency, Bandwidth and BDP: networking/performance/latency-bandwidth-bdp.md
-      - Connection Limits and Capacity: networking/performance/connection-capacity.md
-    - Troubleshooting:
-      - Linux Troubleshooting: linux/admin/troubleshooting.md
-      - Diagnosing Connection Failures: networking/troubleshooting/connection-failure-diagnosis.md
-      - Reading a Packet Capture: networking/troubleshooting/packet-capture-analysis.md
-      - Kubernetes Troubleshooting: docker_k8/k8/troubleshooting/overview.md
-      - Kubernetes Issues: docker_k8/k8/troubleshooting/issues.md
+      - Overview: sre/overview.md
+      - Observability:
+          - Observability Fundamentals: sre/observability.md
+          - Elasticsearch:
+              - Setup & Install: monitoring/elk/elasticsearch/01_install.md
+              - Managing Documents: monitoring/elk/elasticsearch/02_managing_docs.md
+              - Mapping & Analysis: monitoring/elk/elasticsearch/03_mapping_analysis.md
+          - Logstash: monitoring/elk/logstash/overview.md
+          - Kibana: monitoring/elk/kibana/overview.md
+      - Incident Management: sre/incident_management.md
+      - Reliability Engineering:
+          - Measurements: sre/sre_measure.md
+          - Managing Complexity: sre/manage_complexity.md
+          - Release Engineering: sre/release_engineering.md
+          - Chaos Engineering: sre/chaos_engineering.md
+      - Network Performance & Capacity:
+          - Keepalive, Pooling and Timeouts: networking/performance/keepalive-pooling-timeouts.md
+          - TCP Flow and Congestion Control: networking/performance/flow-congestion-control.md
+          - Packet Loss and Tail Latency: networking/performance/packet-loss-tail-latency.md
+          - Latency, Bandwidth and BDP: networking/performance/latency-bandwidth-bdp.md
+          - Connection Limits and Capacity: networking/performance/connection-capacity.md
+      - Troubleshooting:
+          - Linux Troubleshooting: linux/admin/troubleshooting.md
+          - Diagnosing Connection Failures: networking/troubleshooting/connection-failure-diagnosis.md
+          - Reading a Packet Capture: networking/troubleshooting/packet-capture-analysis.md
+          - Kubernetes Troubleshooting: docker_k8/k8/troubleshooting/overview.md
+          - Kubernetes Issues: docker_k8/k8/troubleshooting/issues.md
   - Security & DevSecOps:
-    - Linux Security: linux/admin/security.md
-    - Kubernetes Security: docker_k8/k8/security.md
-    - Public Key Infrastructure: linux/admin/pki.md
-    - Vault:
-      - Introduction: secretmgmt/vault/vault_overview.md
-      - Architecture: secretmgmt/vault/vault_architecture.md
-      - Auth Methods: secretmgmt/vault/auth_methods.md
-      - Policies: secretmgmt/vault/policies.md
-      - Access Tokens: secretmgmt/vault/access_vault_token.md
-      - Secret Engines: secretmgmt/vault/secret_engine.md
-      - Agent: secretmgmt/vault/vault_agent.md
-      - Vault Replication: secretmgmt/vault/vault_replication.md
+      - Linux Security: linux/admin/security.md
+      - Kubernetes Security: docker_k8/k8/security.md
+      - Public Key Infrastructure: linux/admin/pki.md
+      - Vault:
+          - Introduction: secretmgmt/vault/vault_overview.md
+          - Architecture: secretmgmt/vault/vault_architecture.md
+          - Auth Methods: secretmgmt/vault/auth_methods.md
+          - Policies: secretmgmt/vault/policies.md
+          - Access Tokens: secretmgmt/vault/access_vault_token.md
+          - Secret Engines: secretmgmt/vault/secret_engine.md
+          - Agent: secretmgmt/vault/vault_agent.md
+          - Vault Replication: secretmgmt/vault/vault_replication.md
   - AI Engineering:
-    - Overview: ai_concepts/ai/overview.md
-    - Text Summarization: ai_concepts/ai/text_summariztion.md
-    - Movie Poster: ai_concepts/ai/movie_poster.md
-    - Chatbot: ai_concepts/ai/chatbot.md
-    - AI Agent: ai_concepts/ai/ai_agent.md
-    - Model Context Protocol (MCP): ai_concepts/mcp/Overview.md
+      - Overview: ai_concepts/ai/overview.md
+      - Text Summarization: ai_concepts/ai/text_summariztion.md
+      - Movie Poster: ai_concepts/ai/movie_poster.md
+      - Chatbot: ai_concepts/ai/chatbot.md
+      - AI Agent: ai_concepts/ai/ai_agent.md
+      - Model Context Protocol (MCP): ai_concepts/mcp/Overview.md
   - System Design & Architecture:
-    - Design Framework: sysdesign/framework.md
-    - System Components: sysdesign/components.md
-    - Kafka: kafka/overview.md
-    - Case Studies:
-      - URL Shortener: sysdesign/app/url_shortner.md
+      - Design Framework: sysdesign/framework.md
+      - System Components: sysdesign/components.md
+      - Kafka: kafka/overview.md
+      - Case Studies:
+          - URL Shortener: sysdesign/app/url_shortner.md
   - Interview Preparation:
-    - Linux & Networking:
-      - Interview Questions and Worked Examples: https://samperay.github.io/wiki/career/devops-sre-interviews/#07-linux-and-networking-troubleshooting
-      - Networking Study Guide: networking/index.md
-      - Linux Network Diagnostics: linux/admin/networking.md
-      - DNS Resolution End to End: networking/fundamentals/dns-resolution.md
-      - TCP Connection Lifecycle: networking/fundamentals/tcp-connection-lifecycle.md
-      - Practice Tracker: networking/learning.md
-    - DevOps & SRE: career/devops-sre-interviews.md
-    - System Design: https://samperay.github.io/wiki/career/Sunil_Amperayani_SRE_v3/#design
-    - Scenario-Based Questions: https://samperay.github.io/wiki/career/Sunil_Amperayani_SRE_v3/#incidents
-    - Mock Interviews: https://samperay.github.io/wiki/career/Sunil_Amperayani_SRE_v3/#three-realistic-mock-interviews
-    - Senior SRE Interview Workbook (105 Questions): career/Sunil_Amperayani_SRE_v3.md
-    - Communication & Technical Storytelling: career/communication.md
-    - Career Resources:
-      - Technical Practice Roadmap: career/index.md
-      - Career Reflection (private link): career/career_transition_reflection_2026.md
-      - Career Discussions (private): https://github.com/samperay/career-discussion
+      - Linux & Networking:
+          - Interview Questions and Worked Examples: https://samperay.github.io/wiki/career/devops-sre-interviews/#07-linux-and-networking-troubleshooting
+          - Networking Study Guide: networking/index.md
+          - Linux Network Diagnostics: linux/admin/networking.md
+          - DNS Resolution End to End: networking/fundamentals/dns-resolution.md
+          - TCP Connection Lifecycle: networking/fundamentals/tcp-connection-lifecycle.md
+          - Practice Tracker: networking/learning.md
+      - DevOps & SRE: career/devops-sre-interviews.md
+      - System Design: https://samperay.github.io/wiki/career/Sunil_Amperayani_SRE_v3/#design
+      - Scenario-Based Questions: https://samperay.github.io/wiki/career/Sunil_Amperayani_SRE_v3/#incidents
+      - Mock Interviews: https://samperay.github.io/wiki/career/Sunil_Amperayani_SRE_v3/#three-realistic-mock-interviews
+      - Senior SRE Interview Workbook (105 Questions): career/Sunil_Amperayani_SRE_v3.md
+      - Communication & Technical Storytelling: career/communication.md
+      - Career Resources:
+          - Technical Practice Roadmap: career/index.md
+          - Career Reflection (private link): career/career_transition_reflection_2026.md
+          - Career Discussions (private): https://github.com/samperay/career-discussion
   - Hands-on Labs:
-    - Browse Labs & Projects: labs/index.md
-    - Nginx Guided Labs: https://samperay.github.io/wiki/nginx/start/
-    - Networking Labs:
-      - Linux Namespaces and Routing: networking/labs/linux-routing-namespaces.md
-      - Docker Bridge DNS and Port Publishing: networking/labs/docker-bridge-dns-port-publishing.md
-    - Kubernetes Projects: docker_k8/k8/k8projects.md
-    - AWS Projects:
-      - Project Catalog: cloud/aws/projects/toc.md
-      - CI/CD Pipeline Case Study: cloud/aws/projects/cicd.md
-    - Bash Exercises: linux/scripting/hackerrank.md
+      - Browse Labs & Projects: labs/index.md
+      - Nginx Guided Labs: https://samperay.github.io/wiki/nginx/start/
+      - Networking Labs:
+          - Linux Namespaces and Routing: networking/labs/linux-routing-namespaces.md
+          - Docker Bridge DNS and Port Publishing: networking/labs/docker-bridge-dns-port-publishing.md
+      - Kubernetes Projects: docker_k8/k8/k8projects.md
+      - AWS Projects:
+          - Project Catalog: cloud/aws/projects/toc.md
+          - CI/CD Pipeline Case Study: cloud/aws/projects/cicd.md
+      - Bash Exercises: linux/bashscripting.md
   - Quick Reference:
-    - Kubernetes Commands: docker_k8/k8/cmdref.md
-    - Technical Interview Cheat Sheet: career/tech-interview-cheatsheet.md
+      - Kubernetes Commands: docker_k8/k8/cmdref.md
+      - Technical Interview Cheat Sheet: career/tech-interview-cheatsheet.md
   - About: about.md
 
 theme:
