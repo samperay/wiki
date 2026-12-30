@@ -14,22 +14,9 @@ nav:
   - Engineering Fundamentals:
     - Linux:
       - Basics: linux/admin/basics.md
-      - Networking: linux/admin/networking.md
+      - Storage: linux/admin/storage.md
       - Bash Scripting: linux/scripting/overview.md
       - Bash FAQ: linux/scripting/faq.md
-    - Networking:
-      - Overview & Learning Path: networking/index.md
-      - Learning Progress: networking/learning.md
-      - DNS Resolution End to End: networking/fundamentals/dns-resolution.md
-      - TCP Connection Lifecycle: networking/fundamentals/tcp-connection-lifecycle.md
-      - QUIC and HTTP3: networking/backend-protocols/quic-http3.md
-      - Performance & Capacity:
-        - Keepalive, Pooling and Timeouts: networking/performance/keepalive-pooling-timeouts.md
-        - TCP Flow and Congestion Control: networking/performance/flow-congestion-control.md
-        - Packet Loss and Tail Latency: networking/performance/packet-loss-tail-latency.md
-        - Latency, Bandwidth and BDP: networking/performance/latency-bandwidth-bdp.md
-        - Connection Limits and Capacity: networking/performance/connection-capacity.md
-    - Storage: linux/admin/storage.md
   - Software Engineering:
     - Python:
       - Advanced Concepts: programming/python/concepts.md
@@ -61,6 +48,7 @@ nav:
       - FAQ: vcontroller/git/faq.md
     - APIs:
       - HTTP Protocol: nginx/http_protocol.md
+      - QUIC and HTTP3: networking/backend-protocols/quic-http3.md
       - gRPC and Protocol Buffers: networking/backend-protocols/grpc-protobuf.md
       - WebSockets, SSE and Long Polling: networking/backend-protocols/realtime-communication.md
     - Go:
@@ -163,6 +151,12 @@ nav:
       - Managing Complexity: sre/manage_complexity.md
       - Release Engineering: sre/release_engineering.md
       - Chaos Engineering: sre/chaos_engineering.md
+    - Network Performance & Capacity:
+      - Keepalive, Pooling and Timeouts: networking/performance/keepalive-pooling-timeouts.md
+      - TCP Flow and Congestion Control: networking/performance/flow-congestion-control.md
+      - Packet Loss and Tail Latency: networking/performance/packet-loss-tail-latency.md
+      - Latency, Bandwidth and BDP: networking/performance/latency-bandwidth-bdp.md
+      - Connection Limits and Capacity: networking/performance/connection-capacity.md
     - Troubleshooting:
       - Linux Troubleshooting: linux/admin/troubleshooting.md
       - Diagnosing Connection Failures: networking/troubleshooting/connection-failure-diagnosis.md
@@ -196,7 +190,13 @@ nav:
     - Case Studies:
       - URL Shortener: sysdesign/app/url_shortner.md
   - Interview Preparation:
-    - Linux & Networking: https://samperay.github.io/wiki/career/devops-sre-interviews/#07-linux-and-networking-troubleshooting
+    - Linux & Networking:
+      - Interview Questions and Worked Examples: https://samperay.github.io/wiki/career/devops-sre-interviews/#07-linux-and-networking-troubleshooting
+      - Networking Study Guide: networking/index.md
+      - Linux Network Diagnostics: linux/admin/networking.md
+      - DNS Resolution End to End: networking/fundamentals/dns-resolution.md
+      - TCP Connection Lifecycle: networking/fundamentals/tcp-connection-lifecycle.md
+      - Practice Tracker: networking/learning.md
     - DevOps & SRE: career/devops-sre-interviews.md
     - System Design: https://samperay.github.io/wiki/career/Sunil_Amperayani_SRE_v3/#design
     - Scenario-Based Questions: https://samperay.github.io/wiki/career/Sunil_Amperayani_SRE_v3/#incidents
